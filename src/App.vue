@@ -15,9 +15,9 @@ import { appCardIdFromHash, canonicalPublicAppLocation, isAppListLocation, resol
 
 const navItems = [
   { href: "/#home", section: "home", label: { zh: "首页", en: "Home" } },
-  { href: "/#why", section: "why", label: { zh: "为什么需要", en: "Why it matters" } },
-  { href: "/#how", section: "how", label: { zh: "创作方式", en: "How it works" } },
-  { href: "/#assets", section: "assets", label: { zh: "数字世界", en: "Digital world" } },
+  { href: "/#why", section: "why", label: { zh: "为什么需要", en: "Why" } },
+  { href: "/#how", section: "how", label: { zh: "创作方式", en: "Workflow" } },
+  { href: "/#assets", section: "assets", label: { zh: "数字世界", en: "Assets" } },
   { href: "/#system", section: "system", label: { zh: "Film AI OS", en: "Film AI OS" } },
   { href: "/#markets", section: "markets", label: { zh: "三类市场", en: "Markets" } },
 ];
