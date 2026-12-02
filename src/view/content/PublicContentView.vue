@@ -10,8 +10,8 @@ const props = defineProps({
 const pages = {
   "solution-video": {
     eyebrow: { zh: "视频生成解决方案", en: "Video generation" },
-    title: { zh: "让脑海中的镜头，先一步出现。", en: "Bring the shot in your mind into view." },
-    lead: { zh: "从描述和参考素材开始，探索广告、短片与分镜预演的不同可能。这是视频创作的方案方向；当前在线体验以 Hub 已开放的模型入口为准。", en: "Explore ideas for ads, short films, and storyboards using prompts and references. This is our direction for video creation; current online experiences are limited to models enabled in Hub." },
+    title: { zh: "从一个镜头，走向一部完整作品。", en: "From a shot to a complete production." },
+    lead: { zh: "用描述和参考探索广告、短片与分镜预演，再由创作者审核、采用和整理成果。青焰的 Film AI OS 叙事不等于一键成片；当前在线体验仅限 Hub 已开放的模型入口。", en: "Explore ads, short films, and storyboards from prompts and references, then let creators review, select, and organize the work. Film AI OS does not mean one-click filmmaking; current online experiences are limited to models enabled in Hub." },
     primary: { label: { zh: "查看模型能力", en: "Explore model capabilities" }, href: hubHref("/api/models", { entry: "solution-video" }) },
     secondary: { label: { zh: "查看视频模型", en: "Explore video models" }, href: "/models/verdantflare-dance-2" },
     image: "/assets/usecase-script-video.webp",
@@ -22,9 +22,9 @@ const pages = {
     ],
   },
   "solution-creator": {
-    eyebrow: { zh: "创作与资产复用", en: "Creation and asset reuse" },
-    title: { zh: "作品完成了，积累才刚开始。", en: "Finished work. A new starting point." },
-    lead: { zh: "一份角色参考、一套场景资料、一份真实工程，都值得留给下一次创作。VF 已有固定版本、来源记录与受控存储基础，正在完善从项目成果到资产、再到新项目的复用体验。", en: "A character reference, scene materials, or source project can be a starting point for your next creation. VF has foundations for fixed versions, provenance, and controlled storage. We’re improving the path from project outputs to reusable assets and new projects." },
+    eyebrow: { zh: "Film AI OS · 创作与资产", en: "Film AI OS · Creation and assets" },
+    title: { zh: "作品交付出去，制作依据留在团队。", en: "Deliver the work. Keep its production context." },
+    lead: { zh: "Studio 组织项目、候选与采用版本；角色参考、场景资料和真实工程成为下一次创作的依据。已有固定版本、来源记录与受控存储基础，完整跨项目复用仍在完善。", en: "Studio organizes projects, candidates, and selected versions. Character references, scene material, and source work can inform the next production. Foundations for fixed versions, provenance, and controlled storage exist; complete cross-project reuse is still being improved." },
     primary: { label: { zh: "浏览应用", en: "Browse apps" }, href: "/apps" },
     secondary: { label: { zh: "进入 Hub", en: "Open Hub" }, href: hubHref("/", { entry: "solution-creator" }) },
     image: "/assets/usecase-ad-storyboard.webp",
@@ -36,8 +36,8 @@ const pages = {
   },
   "solution-enterprise": {
     eyebrow: { zh: "企业解决方案", en: "Enterprise solution" },
-    title: { zh: "让团队的成果，成为长期积累。", en: "Turn team output into lasting value." },
-    lead: { zh: "围绕项目版本、素材来源与资产复用，梳理团队的创作流程。平台权益由 Center 管理，私有项目和资产遵循客户部署的数据边界；实际交付范围需按环境与应用确认。", en: "Shape your team’s workflow around project versions, provenance, and asset reuse. Center manages platform access; private projects and assets follow your deployment’s data boundaries. Delivery scope depends on the environment and apps." },
+    title: { zh: "把影视制作流程和团队资产接起来。", en: "Connect production workflow with your team’s assets." },
+    lead: { zh: "青焰 Film AI OS 以 Studio 组织创作与成果，以关联 Station 执行适用任务。围绕版本、来源和复用规划交付；私有项目与资产遵循客户部署的数据边界，实际范围按环境与应用确认。", en: "VerdantFlare Film AI OS uses Studio to organize creation and outcomes, with an associated Station running suitable tasks. Plan delivery around versions, provenance, and reuse. Private projects and assets follow your deployment’s data boundaries; scope depends on the environment and apps." },
     primary: { label: { zh: "联系企业顾问", en: "Contact enterprise" }, href: "mailto:hello@verdantflarehub.com?subject=VerdantFlare%20Enterprise" },
     secondary: { label: { zh: "查看公开套餐", en: "View public plans" }, href: "/pricing" },
     image: "/assets/usecase-previz-room.webp",
@@ -62,8 +62,8 @@ const pages = {
   },
   docs: {
     eyebrow: { zh: "公开文档", en: "Documentation" },
-    title: { zh: "找到入口，开始你的第一次创作。", en: "Find your way to your first creation." },
-    lead: { zh: "先分清工具、项目与资产：在 Hub 了解模型和应用，从 Studio 进入项目与资产功能，由关联 Station 提供执行环境。具体能力以当前接入范围为准。", en: "Distinguish tools, projects, and assets: discover models and apps in Hub, access project and asset features through Studio, and run apps on the connected Station. Availability depends on your current integration." },
+    title: { zh: "从公开目录，找到创作与运行入口。", en: "From public catalogs to creation and runtime." },
+    lead: { zh: "在 Hub 了解模型、应用和技能；从 Studio 进入项目与数字资产，由关联 Station 提供执行环境。目录展示、权限、安装与实际运行是不同阶段，具体能力以当前接入范围为准。", en: "Discover models, apps, and skills in Hub; use Studio for projects and digital assets, with the connected Station providing the runtime. A listing, permission, installation, and actual execution are distinct stages; availability depends on your integration." },
     primary: { label: { zh: "API 快速开始", en: "API quickstart" }, href: hubHref("/api/models", { entry: "docs" }) },
     secondary: { label: { zh: "了解资产复用", en: "Explore asset reuse" }, href: "/solutions/creator" },
     image: "/assets/usecase-previz-room.webp",
@@ -88,7 +88,7 @@ const pages = {
   contact: {
     eyebrow: { zh: "联系团队", en: "Contact" },
     title: { zh: "聊聊你想做的事。", en: "Tell us what you want to make." },
-    lead: { zh: "无论是验证一个想法、接入模型，还是梳理团队的项目与资产流程，都可以通过邮件联系我们。", en: "Whether you’re testing an idea, integrating models, or planning your team’s project and asset workflow, get in touch by email." },
+    lead: { zh: "如果你正计划影视或持续内容制作，可以和我们讨论作品目标、现有工具、部署环境以及希望留存的团队资产。请通过邮件联系。", en: "If you are planning film or ongoing content production, tell us about your work, current tools, deployment environment, and the team assets you want to retain. Get in touch by email." },
     image: "/assets/usecase-ad-storyboard.webp",
     sections: [],
   },
