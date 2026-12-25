@@ -1,12 +1,11 @@
 const trimTrailingSlash = (value) => value.replace(/\/+$/, "");
-const useAiDomain = typeof window !== "undefined" && window.location.hostname === "www.verdantflare.ai";
+const useAiDomain = typeof window !== "undefined" &&
+  ["www.verdantflare.ai", "verdantflare.ai"].includes(window.location.hostname);
 
 export const hubBaseUrl = trimTrailingSlash(
-  useAiDomain ? "https://hub.verdantflare.ai" : (import.meta.env.VITE_HUB_URL || "https://hub.verdantflarehub.com")
+  (!useAiDomain && import.meta.env?.VITE_HUB_URL) || "https://hub.verdantflare.ai"
 );
-const loginUrl = useAiDomain
-  ? "https://login.verdantflare.ai/sign-in"
-  : (import.meta.env.VITE_LOGIN_URL || "https://login.verdantflarehub.com/sign-in");
+const loginUrl = (!useAiDomain && import.meta.env?.VITE_LOGIN_URL) || "https://login.verdantflare.ai/sign-in";
 
 export const hubHref = (path, params = {}) => {
   const url = new URL(path, `${hubBaseUrl}/`);

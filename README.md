@@ -1,6 +1,6 @@
 # VerdantFlare WWW
 
-VerdantFlare 的公开官网，部署于 `www.verdantflarehub.com`。WWW 面向未登录访客、潜在客户和开发者，负责品牌介绍、公开能力发现、公开文档与咨询转化；登录后的业务操作统一进入 VerdantFlare Hub。
+VerdantFlare 的公开官网，部署于 `www.verdantflare.ai`。WWW 面向未登录访客、潜在客户和开发者，负责品牌介绍、公开能力发现、公开文档与咨询转化；登录后的业务操作统一进入 VerdantFlare Hub。
 
 ## 产品边界
 
@@ -12,7 +12,7 @@ WWW 承载：
 - `/solutions/*`、`/developers`、`/docs`、`/pricing` 和 `/contact`。
 - 跳转 Hub 在线体验、模型市场、应用市场、API Center 和登录入口的 CTA。
 
-WWW 不承载 API Key、组织权益、余额、订单、任务记录、客户项目或应用安装操作。相关 CTA 必须携带稳定 ID 和来源参数跳转 `hub.verdantflarehub.com`。
+WWW 不承载 API Key、组织权益、余额、订单、任务记录、客户项目或应用安装操作。相关 CTA 必须携带稳定 ID 和来源参数跳转 `hub.verdantflare.ai`。
 
 部署时 HTML 入口和 SPA 回退页使用 `Cache-Control: no-store`，带内容哈希的静态资源仍可长期缓存，避免浏览器刷新后继续载入旧版目录布局。
 
@@ -49,7 +49,7 @@ npm run dev
 跨站进入 Hub 的地址通过环境变量配置：
 
 ```bash
-VITE_HUB_URL=https://hub.verdantflarehub.com
+VITE_HUB_URL=https://hub.verdantflare.ai
 ```
 
 构建和预览：
