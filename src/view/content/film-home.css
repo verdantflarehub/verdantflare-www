@@ -133,44 +133,6 @@
   text-shadow: 0 2px 24px #010c1560;
   white-space: nowrap;
 }
-.play {
-  display: inline-flex;
-  gap: 17px;
-  align-items: center;
-  margin: clamp(22px, 5vh, 56px) 0 0 5px;
-  font-size: clamp(16px, 1.37vw, 23px) !important;
-  text-shadow: 0 1px 5px #0008;
-}
-.play time {
-  font:
-    400 0.72em ui-monospace,
-    Menlo,
-    monospace;
-  color: #fffd;
-  letter-spacing: 0.08em;
-}
-.play i {
-  display: grid;
-  place-content: center;
-  width: clamp(48px, 3.7vw, 76px);
-  aspect-ratio: 1;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  transition:
-    background 0.3s ease,
-    transform 0.3s;
-}
-.play i:after {
-  content: "";
-  border: solid transparent;
-  border-width: 0.31em 0 0.31em 0.54em;
-  border-left-color: currentColor;
-  margin-left: 0.16em;
-}
-.play:hover i {
-  transform: scale(1.06);
-  background: #02292373;
-}
 .takes {
   display: flex;
   align-items: center;
@@ -254,18 +216,6 @@
     line-height: 1.32;
     letter-spacing: 0.055em;
   }
-  .play {
-    margin: 3.6svh 0 0 2px;
-    gap: 13px;
-    font-size: 16px !important;
-    min-height: 44px;
-  }
-  .play i {
-    width: 44px;
-  }
-  .play time {
-    font-size: 12px;
-  }
   .takes {
     gap: 0;
     justify-content: space-between;
@@ -286,12 +236,6 @@
   }
   .opening h1 {
     font-size: 9vh;
-  }
-  .play {
-    margin-top: 3vh;
-  }
-  .play i {
-    width: 44px;
   }
   .takes {
     bottom: 14px;
@@ -511,9 +455,6 @@ body:has(.screen[open]) {
   .opening h1,
   .opening:lang(en) h1 {
     font-size: min(8.6dvh, 6.2vw);
-  }
-  .opening .play {
-    margin-top: 10px;
   }
   .opening .takes {
     bottom: max(10px, env(safe-area-inset-bottom));

@@ -88,10 +88,31 @@ header .drawer a[aria-current] {
   text-shadow: 0 1px 14px #0007;
   text-wrap: balance;
 }
-.chapter-copy > a,
-.chapter-copy > button {
+.chapter-actions {
   display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: clamp(24px, 3vw, 54px);
   margin-top: clamp(20px, 4.66vh, 52px);
+}
+.chapter-actions > :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.chapter-actions .play {
+  gap: 12px;
+}
+.play i::after {
+  content: "";
+  border: solid transparent;
+  border-width: 0.35em 0 0.35em 0.58em;
+  border-left-color: currentColor;
+  margin-left: 0.15em;
+}
+.play time {
+  font: 400 0.8em ui-monospace, monospace;
+  color: #fffc;
 }
 .cue-link {
   display: flex;
@@ -165,15 +186,9 @@ header .drawer a[aria-current] {
   color: var(--mint);
   text-decoration-color: currentColor;
 }
-.stage-tools .play i {
-  width: 39px;
-}
 .stage-tools svg {
   width: 1.14em;
   height: 1.14em;
-}
-.takes time {
-  font-variant-numeric: tabular-nums;
 }
 .screen.story-viewer small {
   display: block;
@@ -318,8 +333,7 @@ header .drawer a[aria-current] {
     margin-top: 20px;
     max-width: 100%;
   }
-  .chapter-copy > a,
-  .chapter-copy > button {
+  .chapter-actions {
     margin-top: 26px;
   }
   .cue-link {
@@ -342,12 +356,6 @@ header .drawer a[aria-current] {
   }
   .takes .stage-tools :is(a, button) {
     gap: 6px;
-  }
-  .stage-tools .play {
-    font-size: 13px !important;
-  }
-  .stage-tools .play i {
-    width: 28px;
   }
   .market-grid {
     top: 10%;
@@ -381,8 +389,7 @@ header .drawer a[aria-current] {
     margin-top: 12px;
     line-height: 1.55;
   }
-  .chapter-copy > a,
-  .chapter-copy > button {
+  .chapter-actions {
     margin-top: 16px;
   }
   .chapter-cover .takes {
@@ -415,8 +422,7 @@ header .drawer a[aria-current] {
     margin-top: 9px;
     max-width: 100%;
   }
-  .chapter-copy > a,
-  .chapter-copy > button {
+  .chapter-actions {
     margin-top: 12px;
   }
   .chapter-cover .takes {
@@ -461,29 +467,21 @@ header .drawer a[aria-current] {
     width: min(100%, 30vh);
   }
 }
-@media (max-width: 920px) and (min-width: 701px) and (min-aspect-ratio: 4/5), (max-width: 700px) and (orientation: landscape) {
-  #home .takes:has(.play),
-  #home .takes:has(.play) .film-tabs {
-    gap: 2vw;
-    font-size: 13px;
-  }
-  #home .takes:has(.play) .theme:after {
+@media (max-width: 1000px) {
+  .play time {
     display: none;
-  }
-  #home .stage-tools {
-    gap: 12px;
-  }
-  #home .stage-tools .play {
-    font-size: 13px !important;
-    gap: 6px;
-  }
-  #home .stage-tools .play i {
-    width: 28px;
   }
 }
-@media (max-width: 380px), (max-width: 700px) and (orientation: landscape) {
-  #home .play time {
-    display: none;
+@media (max-width: 380px), (min-width: 701px) and (max-width: 860px), (max-height: 590px) and (orientation: landscape) {
+  #home .chapter-actions {
+    gap: 16px;
+  }
+  #home .cue-link {
+    gap: 8px;
+    font-size: 14px;
+  }
+  #home .cue-link i {
+    width: 36px;
   }
 }
 @media (max-width: 700px) and (orientation: landscape) {
@@ -492,9 +490,6 @@ header .drawer a[aria-current] {
   }
   #home .takes .theme {
     position: static;
-  }
-  #home .takes:has(.play) .film-tabs b {
-    display: none;
   }
 }
 /* Continue each film with a later frame, keeping the cover typography. */
@@ -510,7 +505,7 @@ header .drawer a[aria-current] {
   flex-direction: column;
   max-height: calc(100dvh - max(210px, 28svh));
 }
-.film-reading .chapter-copy :is(h1, a, button) {
+.film-reading .chapter-copy h1 {
   flex: none;
 }
 #how.film-reading .scene:before {

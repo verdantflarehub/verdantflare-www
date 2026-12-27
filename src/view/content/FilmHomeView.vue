@@ -136,15 +136,28 @@ function enlarge(opener) {
           <p v-else>
             <template v-for="(line, i) in content.lead.split('|')" :key="i"><br v-if="i" />{{ line }}</template>
           </p>
-          <component
-            :is="next ? 'a' : 'button'"
-            :href="next ? filmHref(next, selected) : undefined"
-            @click="turn(1, $event)"
-          >
-            <span class="cue-link"
-              ><i><Icon name="down" /></i>{{ t("继续阅读", "Read on") }}</span
+          <div class="chapter-actions">
+            <component
+              :is="next ? 'a' : 'button'"
+              :href="next ? filmHref(next, selected) : undefined"
+              @click="turn(1, $event)"
             >
-          </component>
+              <span class="cue-link"
+                ><i><Icon name="down" /></i>{{ t("继续阅读", "Read on") }}</span
+              >
+            </component>
+            <button
+              v-if="section === 'showcase' && screenings[selected]"
+              class="play"
+              type="button"
+              aria-haspopup="dialog"
+              :aria-label="t('播放视频', 'Play film') + ' · ' + film.name + ' ' + film.time"
+              @click="watchFilm($event.currentTarget)"
+            >
+              <span class="cue-link"><i aria-hidden="true"></i>{{ t("播放视频", "Play film") }}</span>
+              <time>{{ film.time }}</time>
+            </button>
+          </div>
         </div>
         <div class="takes">
           <ThemeButton :locale="locale" />
@@ -163,15 +176,6 @@ function enlarge(opener) {
             </button>
           </div>
           <div class="stage-tools">
-            <button
-              v-if="section === 'showcase' && screenings[selected]"
-              class="play"
-              type="button"
-              :aria-label="t('看正片 · ', 'Watch ') + film.name + ' ' + film.time"
-              @click="watchFilm($event.currentTarget)"
-            >
-              <i aria-hidden="true"></i>{{ t("看正片", "Watch film") }} <time>{{ film.time }}</time>
-            </button>
             <a v-if="section === 'showcase'" class="hd-link" :href="hdContact" title="hello@verdantflarehub.com">
               {{ t("联系 VF 获取高清版本", "Contact VF for HD") }}
             </a>

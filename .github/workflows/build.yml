@@ -12,7 +12,7 @@ permissions:
 
 env:
   IMAGE_NAME: ghcr.io/verdantflarehub/verdantflare-www
-  VERSION: www-1.4.2
+  VERSION: www-1.4.3
 
 concurrency:
   group: verdantflare-www-release
@@ -41,6 +41,9 @@ jobs:
         env:
           VITE_HUB_URL: https://hub.verdantflare.ai
           VITE_LOGIN_URL: https://login.verdantflare.ai/sign-in
+          VITE_FILM_MEMORY: https://cache.ali.wodcloud.com/vscode/verdantflare-design/docs/assets/www/screenings/memory-707dd03dd9d9fe2c.mp4
+          VITE_FILM_COSMOS: https://cache.ali.wodcloud.com/vscode/verdantflare-design/docs/assets/www/screenings/cosmos-50246279fb7a2e24.mp4
+          VITE_FILM_IDOL: https://cache.ali.wodcloud.com/vscode/verdantflare-design/docs/assets/www/screenings/idol-fc0d7fd9fafd2a74.mp4
         run: npm run build
 
       - name: Set up Docker Buildx
