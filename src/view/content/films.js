@@ -14,12 +14,12 @@ export const films = (t) => [
     ),
     story: t("画中人，镜中人，眼前人。", "On paper, on film, before his eyes."),
     text: t(
-      "灯船上，他一笔一笔画她的眉眼。银杏树下，她回过头，他按下快门。多年后，一张老照片被翻拍下来，画里的她、镜头里的她，又在青焰的银幕上相遇。",
-      "On a lantern boat, he paints her eyes. Under a ginkgo tree, she turns and he presses the shutter. Years later, a photograph of an old print brings those portraits together on screen.",
+      "「画纸会泛黄，照片会褪色。我想留住她看我的那一眼。」",
+      "“Paper yellows. Photographs fade. I want to hold on to the way she looked at me.”",
     ),
     end: t(
-      "雪落在伞沿，她看着他笑了。宣纸会泛黄，底片会褪色，想把这一刻留下来的心意一直没变。",
-      "Snow settles on the umbrella. She smiles at him. Paper yellows and film fades, but the wish to keep this moment remains.",
+      "在青焰 Studio 里，用老照片作参考，把画像、暗房和雪夜排成分镜。试拍几版伞下对望的镜头，选出记忆里的那个笑容。",
+      "In VerdantFlare Studio, use an old photo to storyboard the portrait, the darkroom and a reunion in the snow. Try a few takes under the umbrella. Which smile feels most like the one you remember?",
     ),
     shots: [
       ["paper", "00:55", t("画中人", "Her portrait")],
@@ -51,12 +51,12 @@ export const films = (t) => [
     ),
     story: t("一朵烟花，能飞多远？", "How far can a firework fly?"),
     text: t(
-      "江边，孩子仰头看烟花，说想去宇宙看看。一束青色的光升上去，夜空里绽开的焰火，转眼成了飞船起航的光。",
-      "Watching fireworks by the river, a child wishes to see the universe. A green spark climbs into the sky. Its light gives way to the glow of a spaceship taking off.",
+      "「江边的孩子想去宇宙看看。能不能让一朵烟花送他去？」",
+      "“A boy by the river wants to see the universe. Could a firework take him there?”",
     ),
     end: t(
-      "再看那双眼睛，他已经戴上了头盔。刚才还在等下一朵烟花的孩子，正看着一座座岛屿从舷窗外飘过。",
-      "When we see his eyes again, he is wearing a helmet. Where he once waited for another firework, he now watches islands drift past the window.",
+      "让青焰帮你试拍两个镜头：烟花绽放，飞船点火。在 Studio 里把它们接起来，前后挪几帧。在哪一刻切过去，两束光最像同一束？",
+      "Ask VerdantFlare for two shots: a firework bursting and a spaceship igniting. Cut them together in Studio. Shift the cut a few frames. When do the two flashes feel like one?",
     ),
     shots: [
       ["boy", "00:19.2", t("江边的心愿", "A wish by the river")],
@@ -88,12 +88,12 @@ export const films = (t) => [
     ),
     story: t("她抬起头，镜子里还有她们。", "She looks up. They’re still there."),
     text: t(
-      "已经记不清练了多少遍。汗滴在地板上，她也想过放弃。直到抬起头，看见镜子里的队友。她们还站在一起。",
-      "She has lost count of the rehearsals. A drop of sweat hits the floor. She almost gives up, then looks in the mirror and sees the others beside her.",
+      "「她快要放弃了。一抬头，镜子里的队友还在等她。」",
+      "“She’s ready to give up. Then she looks in the mirror. Her friends are still there, waiting for her.”",
     ),
     end: t(
-      "舞台亮起，六个人同时迈出一步。那一步，在没有观众的排练室里，她们早已一起走过许多次。",
-      "The lights come up. Six performers take a step together. In an empty rehearsal room, they have taken it a hundred times before.",
+      "在青焰 Studio 里，用同一段音乐试剪两版。一版在鼓点响起时切到六人登台，另一版让她多看队友一拍。听着音乐回看，你更想留下哪一版？",
+      "Try two cuts to the same music in VerdantFlare Studio. On the drumbeat, cut to all six on stage. Or linger on her reflection for one more beat. Play both back. Which would you keep?",
     ),
     shots: [
       ["cast", "00:10.6", t("又一遍", "One more time")],
