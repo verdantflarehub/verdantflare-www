@@ -266,6 +266,12 @@ header .drawer a[aria-current] {
     height: 39%;
     --focus: 39%;
   }
+  #system[data-film="idol"] .scene img {
+    height: min(51%, 99vw);
+    top: 5%;
+    --focus: 50%;
+    mask-image: linear-gradient(transparent, #000 14%, #000 70%, transparent);
+  }
   #assets .scene img {
     object-position: var(--focus, 62%) center;
   }

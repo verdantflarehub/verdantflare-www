@@ -40,9 +40,10 @@ const content = computed(() => {
     case "assets":
       return { title: zh ? f.world.replace("，", "，|") : f.world, lead: f.note, image: f.refs[2][0] };
     case "system": {
-      const [image, title] = systemCopy(t)[f.id];
+      const { shot, title } = systemCopy(t)[f.id];
       return {
-        image,
+        image: shot[0],
+        shot,
         title,
         lead: t(
           "在 Studio 里和团队看片、选版本，在关联的 Station 上运行工具。使用外部模型前，先确认要发送哪些素材和费用。",
@@ -82,12 +83,7 @@ function watchFilm(opener) {
 function enlarge(opener) {
   const f = film.value;
   if (props.section === "system") {
-    const frame = content.value.image;
-    const [, time, caption] = f.refs.find(([id]) => id === frame) ?? [
-      "desk",
-      "01:52",
-      t("创作者的工作台", "At the editing desk"),
-    ];
+    const [frame, time, caption] = content.value.shot;
     viewer.value.open({ title: [f.name, caption, time].join(" · "), image: still(frame) }, opener);
     return;
   }

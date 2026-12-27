@@ -1,3 +1,5 @@
+const ringShot = (t) => ["ark", "00:42.8", t("穿过星门", "Through the ring")];
+
 // The opening, screening, story and references always describe the same cut.
 export const films = (t) => [
   {
@@ -124,7 +126,7 @@ export const films = (t) => [
     ),
     refs: [
       ["river", "00:15.5", t("江岸", "The river")],
-      ["ark", "00:42.8", t("穿过星门", "Through the ring")],
+      ringShot(t),
       ["island", "00:46.8", t("浮岛", "Floating islands")],
     ],
   },
@@ -216,9 +218,18 @@ export const marketCopy = (t) => ({
 });
 
 export const systemCopy = (t) => ({
-  memory: ["desk", t("回到创作者的桌前。", "Back at the creator’s desk.")],
-  cosmos: ["ark", t("从江岸到星门，|一起看这次转场。", "Review the cut|from river to stargate.")],
-  idol: ["dance", t("哪一拍登台，|一起看两版。", "Two cuts.|One entrance.")],
+  memory: {
+    shot: ["desk", "01:52", t("创作者的工作台", "At the editing desk")],
+    title: t("回到创作者的桌前。", "Back at the creator’s desk."),
+  },
+  cosmos: {
+    shot: ringShot(t),
+    title: t("从江岸到星门，|一起看这次转场。", "Review the cut|from river to stargate."),
+  },
+  idol: {
+    shot: ["idolFlare", "01:09.1", t("青焰点亮", "The flame lights up")],
+    title: t("哪一拍登台，|一起看两版。", "Two cuts.|One entrance."),
+  },
 });
 
 export const markets = (t) => [

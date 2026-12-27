@@ -93,10 +93,15 @@ test("each theme has a system shot and market copy; three direct Hub destination
     assert.ok(existsSync(new URL("../src/assets/films/marketArt.png", import.meta.url)));
     for (const id of Object.keys(frames)) {
       assert.ok(marketCopy(t)[id].every(Boolean));
-      const [frame, title] = systemCopy(t)[id];
-      assert.ok(title && existsSync(new URL("../src/assets/films/" + frame + ".jpg", import.meta.url)));
+      const { shot, title } = systemCopy(t)[id];
+      const [frame, time, caption] = shot;
+      assert.ok(title && caption && time);
+      assert.ok(existsSync(new URL("../src/assets/films/" + frame + ".jpg", import.meta.url)));
     }
     const content = pages(t);
+    const idol = films(t).find((film) => film.id === "idol");
+    assert.deepEqual(systemCopy(t).idol.shot, ["idolFlare", "01:09.1", t("青焰点亮", "The flame lights up")]);
+    assert.deepEqual(idol.refs[0], ["dance", "00:34.7", t("白色演出服", "In white")]);
     for (const [section, film] of Object.entries({ video: "cosmos", creator: "memory", enterprise: "idol" })) {
       const { feature, shots = [] } = content["solution-" + section];
       assert.ok(frames[film].has(feature.image), section);
