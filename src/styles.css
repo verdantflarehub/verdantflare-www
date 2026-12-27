@@ -452,7 +452,8 @@ figcaption span {
 .markets .trio {
   gap: 22px;
 }
-.markets h3 {
+.markets h2 {
+  font-size: clamp(21px, 1.95vw, 36px);
   margin-top: 0.86em;
 }
 .markets .link {
@@ -477,6 +478,7 @@ figcaption span {
   background: var(--wash);
   border-radius: var(--radius);
 }
+.banner h2,
 .banner h3 {
   font-size: clamp(25px, 2.6vw, 46px);
 }
@@ -730,11 +732,7 @@ footer .brand {
 [id] {
   scroll-margin-top: 28px;
 }
-#how,
-#assets,
-#markets,
-#home,
-#cut {
+#home {
   scroll-margin-top: 0;
 }
 .address {
@@ -980,7 +978,7 @@ footer .brand {
   .markets .trio {
     gap: 28px;
   }
-  .markets h3 {
+  .markets h2 {
     margin-top: 14px;
   }
   .markets .link {

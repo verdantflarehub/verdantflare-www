@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { screeningUrl } from "../src/config/screenings.js";
+import { filmHref, filmLocation } from "../src/view/content/filmNavigation.js";
 import { films, markets } from "../src/view/content/films.js";
 import { pages } from "../src/view/content/pages.js";
 
@@ -20,6 +21,31 @@ test("unconfigured and non-public playback paths have no player", () => {
   for (const url of ["/films/example.mp4", "https://media.example.org/clip.mp4"]) assert.equal(screeningUrl(url), url);
 });
 
+test("each section keeps the selected work on a shared link", () => {
+  for (const section of ["showcase", "how", "assets", "system", "markets"]) {
+    for (const { id: film } of films((zh) => zh)) {
+      const link = new URL(filmHref(section, film), "https://example.org");
+      assert.deepEqual(filmLocation(link.hash, link.search), { section, film });
+    }
+  }
+  assert.equal(filmHref("how", "memory"), "/#how");
+});
+
+test("old links land on a single section and an unknown film defaults to Memory", () => {
+  assert.deepEqual(filmLocation("", ""), { section: "showcase", film: "memory" });
+  assert.deepEqual(filmLocation("#idol", "?film=cosmos"), { section: "showcase", film: "idol" });
+  assert.deepEqual(filmLocation("#/cut/", "?film=cosmos"), { section: "how", film: "cosmos" });
+  assert.deepEqual(filmLocation("#how", "?film=unknown"), { section: "how", film: "memory" });
+  for (const [hash, section] of [
+    ["#why", "how"],
+    ["#scenes", "assets"],
+    ["#solutions", "system"],
+    ["#apps", "markets"],
+  ]) {
+    assert.equal(filmLocation(hash, "").section, section);
+  }
+});
+
 test("each film has a matching cover, opening, story and world in both languages", () => {
   const zh = films((s) => s),
     en = films((_, s) => s);
@@ -30,6 +56,11 @@ test("each film has a matching cover, opening, story and world in both languages
   for (const [i, f] of zh.entries()) {
     assert.equal(f.id, en[i].id);
     assert.equal(f.time, en[i].time);
+    for (const story of [f, en[i]]) {
+      assert.ok(story.story && story.intro);
+      assert.equal(story.prose.length, 6);
+      assert.ok(story.prose.every((paragraph) => paragraph.trim()));
+    }
     assert.deepEqual(f.frames, en[i].frames);
     for (const rows of ["shots", "refs"]) {
       assert.equal(f[rows].length, 3);

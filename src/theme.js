@@ -3,16 +3,7 @@ import { ref } from "vue";
 const storageKey = "verdantflare_theme";
 export const theme = ref(document.documentElement.dataset.theme === "light" ? "light" : "dark");
 
-// Use the cinema palette for the first two chapters until a theme is chosen.
-export const explicitTheme = ref(false);
-try {
-  explicitTheme.value = ["dark", "light"].includes(localStorage.getItem(storageKey));
-} catch {
-  /* use system preference */
-}
-
 const applyTheme = (value) => {
-  explicitTheme.value = true;
   theme.value = value;
   document.documentElement.dataset.theme = value;
   document

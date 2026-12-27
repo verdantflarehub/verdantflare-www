@@ -1,6 +1,7 @@
 <script setup>
+import { filmHref } from "./content/filmNavigation";
 import { computed } from "vue";
-const props = defineProps({ locale: String });
+const props = defineProps({ film: String, locale: String });
 const t = (zh, en) => (props.locale === "en" ? en : zh);
 
 const groups = computed(() => [
@@ -17,7 +18,7 @@ const groups = computed(() => [
     [
       ["/models", t("模型目录", "Model catalog")],
       ["/apps", t("应用目录", "App catalog")],
-      ["/#markets", t("三类市场", "Markets")],
+      [filmHref("markets", props.film), t("三类市场", "Markets")],
     ],
   ],
   [
@@ -44,7 +45,7 @@ const groups = computed(() => [
     <div class="wrap">
       <div class="footgrid">
         <div>
-          <a href="/#home" class="brand" :aria-label="t('青焰首页', 'VerdantFlare home')">
+          <a :href="filmHref('home', film)" class="brand" :aria-label="t('青焰首页', 'VerdantFlare home')">
             <img src="/brand/verdantflare-logo.png" alt="" />
             <span class="desktop">VerdantFlare</span><span class="phone">{{ t("青焰", "VF") }}</span>
           </a>
@@ -56,7 +57,7 @@ const groups = computed(() => [
         </div>
       </div>
       <div class="row endline">
-        <span>© VerdantFlare</span><a href="/#home">{{ t("返回首页", "Home") }}</a>
+        <span>© VerdantFlare</span><a :href="filmHref('home', film)">{{ t("返回首页", "Home") }}</a>
       </div>
     </div>
   </footer>

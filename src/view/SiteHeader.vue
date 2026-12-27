@@ -1,9 +1,10 @@
 <script setup>
+import { filmHref } from "./content/filmNavigation";
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { hubHref, loginHref } from "../config/external";
 import Icon from "./Icon.vue";
 
-const props = defineProps({ home: Boolean, locale: String, signedIn: Boolean, active: String });
+const props = defineProps({ film: String, home: Boolean, locale: String, signedIn: Boolean, active: String });
 defineEmits(["toggleLocale"]);
 const t = (zh, en) => (props.locale === "en" ? en : zh);
 const chapters = computed(() => [
@@ -47,7 +48,7 @@ onUnmounted(() => {
 <template>
   <header :class="{ overlay: home }">
     <div class="bar row wrap">
-      <a href="/#home" class="brand" :aria-label="t('青焰首页', 'VerdantFlare home')">
+      <a :href="filmHref('home', film)" class="brand" :aria-label="t('青焰首页', 'VerdantFlare home')">
         <img src="/brand/verdantflare-logo.png" alt="" />
         <span class="desktop">VerdantFlare</span><span class="phone">{{ t("青焰", "VF") }}</span>
       </a>
@@ -55,8 +56,8 @@ onUnmounted(() => {
         <a
           v-for="[id, title] in chapters"
           :key="id"
-          :href="'/#' + id"
-          :aria-current="home && id === active ? 'location' : undefined"
+          :href="filmHref(id, film)"
+          :aria-current="id === active ? 'page' : undefined"
           >{{ title }}</a
         >
       </nav>
@@ -81,7 +82,13 @@ onUnmounted(() => {
       </div>
     </div>
     <nav id="drawer" ref="drawer" class="drawer" :aria-label="t('主导航', 'Navigation')" :hidden="!menu" @click="close">
-      <a v-for="[id, title] in chapters" :key="id" :href="'/#' + id">{{ title }}</a>
+      <a
+        v-for="[id, title] in chapters"
+        :key="id"
+        :href="filmHref(id, film)"
+        :aria-current="id === active ? 'page' : undefined"
+        >{{ title }}</a
+      >
     </nav>
   </header>
 </template>

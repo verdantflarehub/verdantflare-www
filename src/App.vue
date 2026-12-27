@@ -19,8 +19,7 @@ import {
   isAppListLocation,
   resolvedPublicAppId,
 } from "./catalog/appNavigation";
-
-const activeSection = ref("home");
+import { filmHref, filmLocation } from "./view/content/filmNavigation";
 
 const currentPath = ref(window.location.pathname);
 const currentHash = ref(window.location.hash);
@@ -179,6 +178,20 @@ const route = computed(() => {
   return { name: "home" };
 });
 
+const feature = computed(() =>
+  route.value.name === "home" ? filmLocation(currentHash.value, currentSearch.value) : null,
+);
+const isScreening = computed(() => feature.value?.section === "showcase");
+
+function selectFilm(id) {
+  // Changing the work is not a page visit. Store it in this entry so Back and shared URLs agree.
+  const href = filmHref(feature.value.section, id);
+  window.history.replaceState(window.history.state, "", href);
+  currentHash.value = window.location.hash;
+  currentSearch.value = window.location.search;
+  window.scrollTo(0, 0);
+}
+
 // Discovery and screening do not depend on a catalog or a logged-in account.
 const isCatalogRoute = computed(() =>
   ["model-list", "model-detail", "app-list", "app-detail"].includes(route.value.name),
@@ -193,16 +206,16 @@ watch(
 
 function updatePageTitle() {
   const english = locale.value === "en";
-  const page =
-    route.value.name === "home"
-      ? english
-        ? "Works, Creative Process and Digital World"
-        : "作品展映、创作方式与数字世界"
-      : document.querySelector("main h1")?.innerText.replace(/\n/g, english ? " " : "");
+  const page = isScreening.value
+    ? english
+      ? "Works"
+      : "作品展映"
+    : document.querySelector("main h1")?.innerText.replace(/\n/g, english ? " " : "");
+  const work = document.querySelector(".story-tabs [aria-pressed=true]")?.textContent;
   const brand = english ? "VerdantFlare Film AI OS" : "青焰 Film AI OS";
-  document.title = page ? page + " | " + brand : brand;
+  document.title = [work, page, brand].filter(Boolean).join(" | ");
 }
-watch([route, locale, () => catalogState.loading], updatePageTitle, { flush: "post" });
+watch([route, currentSearch, locale, () => catalogState.loading], updatePageTitle, { flush: "post" });
 
 const toggleLocale = () => {
   locale.value = locale.value === "en" ? "zh" : "en";
@@ -215,28 +228,19 @@ const toggleLocale = () => {
 
 const scrollToHash = () => {
   const hash = window.location.hash.replace(/^#/, "");
-  const targetId =
-    {
-      why: "how",
-      video: "how",
-      scenes: "assets",
-      flow: "how",
-      faq: "markets",
-      model: "markets",
-      apps: "markets",
-      solutions: "system",
-      price: "markets",
-      developers: "markets",
-    }[hash] || hash;
-  if (route.value.name === "home") {
-    if (!["home", "showcase", "how", "cut", "assets", "system", "markets"].includes(targetId)) return;
-  } else if (!/^(steps|compare|legal-section-\d+)$/.test(targetId)) return;
-
+  if (feature.value) {
+    nextTick(() => {
+      window.scrollTo(0, 0);
+      document.querySelector("main")?.focus({ preventScroll: true });
+    });
+    return;
+  }
+  const targetId = hash;
+  if (!/^(steps|compare|legal-section-\d+)$/.test(targetId)) return;
   nextTick(() => {
     const target = document.getElementById(targetId);
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     target?.scrollIntoView({ behavior, block: "start" });
-    activeSection.value = targetId;
   });
 };
 
@@ -282,34 +286,15 @@ const handleNavigation = () => {
   }
 };
 
-let scrollFrame = 0;
-const updateActiveSection = () => {
-  if (route.value.name !== "home" || scrollFrame) return;
-  scrollFrame = window.requestAnimationFrame(() => {
-    scrollFrame = 0;
-    const headerHeight = document.querySelector("header")?.getBoundingClientRect().height || 72;
-    const threshold = headerHeight + 48;
-    for (const id of ["markets", "system", "assets", "how", "showcase", "home"]) {
-      if (document.getElementById(id)?.getBoundingClientRect().top <= threshold) {
-        activeSection.value = id;
-        break;
-      }
-    }
-  });
-};
-
 onMounted(() => {
   updatePageTitle();
   refreshSession();
   window.addEventListener("popstate", handleNavigation);
   window.addEventListener("hashchange", handleNavigation);
   window.addEventListener("focus", refreshSession);
-  window.addEventListener("scroll", updateActiveSection, { passive: true });
-  window.addEventListener("resize", updateActiveSection);
   document.addEventListener("visibilitychange", refreshSessionWhenVisible);
   scrollToHash();
   scrollRouteToTop();
-  updateActiveSection();
   if (route.value.name === "external-login") {
     window.location.replace(loginHref("legacy-login"));
   }
@@ -320,18 +305,16 @@ onUnmounted(() => {
   window.removeEventListener("popstate", handleNavigation);
   window.removeEventListener("hashchange", handleNavigation);
   window.removeEventListener("focus", refreshSession);
-  window.removeEventListener("scroll", updateActiveSection);
-  window.removeEventListener("resize", updateActiveSection);
   document.removeEventListener("visibilitychange", refreshSessionWhenVisible);
-  window.cancelAnimationFrame(scrollFrame);
 });
 </script>
 
 <template>
   <SiteHeader
     :locale="locale"
-    :active="activeSection"
-    :home="route.name === 'home'"
+    :active="feature?.section"
+    :film="feature?.film"
+    :home="isScreening"
     :signed-in="sessionState === 'authenticated'"
     @toggle-locale="toggleLocale"
   />
@@ -347,9 +330,15 @@ onUnmounted(() => {
   />
   <PublicContentView v-else-if="route.name === 'public-content'" :page="route.page" :locale="locale" />
   <LegalDocumentView v-else-if="route.name === 'legal-document'" :document="route.document" :locale="locale" />
-  <FilmHomeView v-else-if="route.name !== 'external-login'" :locale="locale" />
-  <div v-if="route.name !== 'home' && route.name !== 'external-login'" class="wrap theme-slot">
+  <FilmHomeView
+    v-else-if="feature"
+    :locale="locale"
+    :section="feature.section"
+    :selected="feature.film"
+    @select="selectFilm"
+  />
+  <div v-if="!isScreening && route.name !== 'external-login'" class="wrap theme-slot">
     <ThemeButton :locale="locale" />
   </div>
-  <SiteFooter :locale="locale" />
+  <SiteFooter v-if="!isScreening" :locale="locale" :film="feature?.film" />
 </template>

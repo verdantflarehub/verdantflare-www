@@ -4,6 +4,7 @@ import "./styles.css";
 import "./typography.css";
 import "./theme.css";
 import "./view/content/film-home.css";
+import "./view/content/film-story.css";
 import "./view/legal/legal.css";
 import App from "./App.vue";
 
