@@ -1,12 +1,15 @@
-/* Self-hosted Noto Sans SC Variable (OFL), see /licenses/noto-sans-sc.txt.
-   Prefer the same platform typefaces as the reviewed opening. */
+/* Self-hosted Noto SC fonts (OFL 1.1), see /licenses/noto-{sans,serif}-sc.txt. */
+:root {
+  --serif: "Noto Serif SC Variable", "Noto Serif SC", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+}
 body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
   font:
-    400 var(--body)/1.63 "PingFang SC",
-    "Noto Sans SC Variable",
+    400 var(--body)/1.63 "Noto Sans SC Variable",
+    "Noto Sans SC",
+    "PingFang SC",
     "Noto Sans CJK SC",
     "Microsoft YaHei",
     system-ui,
@@ -14,9 +17,6 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-wrap: anywhere;
   line-break: strict;
-}
-:lang(en) {
-  font-family: "Helvetica Neue", Arial, sans-serif;
 }
 :lang(zh-CN) {
   text-autospace: normal;

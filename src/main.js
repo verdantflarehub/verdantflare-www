@@ -1,5 +1,6 @@
 import { createApp } from "vue";
 import "@fontsource-variable/noto-sans-sc";
+import "@fontsource-variable/noto-serif-sc";
 import "./styles.css";
 import "./typography.css";
 import "./theme.css";

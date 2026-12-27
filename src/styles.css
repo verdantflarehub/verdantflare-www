@@ -88,6 +88,10 @@ input {
   border-radius: 0;
 }
 button,
+.drawer a {
+  font-weight: 500;
+}
+button,
 .btn,
 .link,
 .nav a,
@@ -159,7 +163,7 @@ select:focus-visible {
   justify-content: center;
   gap: 0.5em;
   min-height: 44px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .link {
   color: var(--accent);

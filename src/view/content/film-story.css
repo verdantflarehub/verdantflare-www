@@ -13,7 +13,6 @@ header .drawer a[aria-current] {
   color: var(--accent);
 }
 .chapter-cover {
-  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
   background: #061019;
 }
 .scene,
@@ -80,9 +79,8 @@ header .drawer a[aria-current] {
   text-shadow: none;
 }
 .chapter-copy p {
-  font:
-    400 clamp(16px, 1.32vw, 23px)/1.9 "PingFang SC",
-    sans-serif;
+  font-size: clamp(16px, 1.32vw, 23px);
+  line-height: 1.9;
   color: #fffffff2;
   letter-spacing: 0.04em;
   margin-top: clamp(18px, 3.33vh, 38px);
@@ -149,7 +147,6 @@ header .drawer a[aria-current] {
   min-height: 44px;
   align-items: center;
   gap: 10px;
-  font-weight: 400;
 }
 .stage-tools :is(a, button):hover {
   color: var(--mint);
@@ -234,9 +231,8 @@ header .drawer a[aria-current] {
   transform: translateY(-5px);
 }
 .chapter-copy:lang(en) h1 {
-  font:
-    400 min(4.3vw, 7.8vh)/1.16 Georgia,
-    serif;
+  font-size: min(4.3vw, 7.8vh);
+  line-height: 1.16;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
@@ -246,9 +242,6 @@ header .drawer a[aria-current] {
   max-width: 25em;
 }
 
-.cue-link {
-  font-weight: 400;
-}
 @media (max-width: 700px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
   .scene img,
   #how .scene img {
@@ -294,9 +287,8 @@ header .drawer a[aria-current] {
     line-height: 1.4;
   }
   .chapter-cover .chapter-copy:lang(en) h1 {
-    font:
-      400 clamp(26px, 8.6vw, 48px)/1.12 Georgia,
-      serif;
+    font-size: clamp(26px, 8.6vw, 48px);
+    line-height: 1.12;
     letter-spacing: -0.03em;
   }
   .chapter-copy p,
