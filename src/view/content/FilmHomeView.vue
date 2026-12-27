@@ -18,6 +18,11 @@ const { stage, story, step, next, turn, touchStart, touchEnd, keydown, readingEd
 const t = (zh, en) => (props.locale === "en" ? en : zh);
 const list = computed(() => films(t));
 const film = computed(() => list.value.find((f) => f.id === props.selected));
+const hdContact = computed(() => {
+  const name = film.value.name;
+  const subject = t(`青焰《${name}》高清版本咨询`, `HD request: ${name}`);
+  return `mailto:hello@verdantflarehub.com?subject=${encodeURIComponent(subject)}`;
+});
 const viewer = ref(null);
 const reading = computed(() => props.section === "read");
 const pageId = computed(() => ({ showcase: "home", read: "how" })[props.section] || props.section);
@@ -167,6 +172,9 @@ function enlarge(opener) {
             >
               <i aria-hidden="true"></i>{{ t("看正片", "Watch film") }} <time>{{ film.time }}</time>
             </button>
+            <a v-if="section === 'showcase'" class="hd-link" :href="hdContact" title="hello@verdantflarehub.com">
+              {{ t("联系 VF 获取高清版本", "Contact VF for HD") }}
+            </a>
             <a v-if="reading" :href="filmHref('how', selected)" @click="emit('navigate', 'how', $event)"
               ><Icon name="back" />{{ t("返回创作方式", "Back to process") }}</a
             >

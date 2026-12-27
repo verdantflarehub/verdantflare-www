@@ -151,6 +151,20 @@ header .drawer a[aria-current] {
 .stage-tools :is(a, button):hover {
   color: var(--mint);
 }
+#home .stage-tools .hd-link {
+  font-size: clamp(12px, 0.94vw, 14px);
+  font-weight: 400;
+  white-space: nowrap;
+  color: #fffc;
+  text-decoration: underline;
+  text-decoration-color: #fff6;
+  text-underline-offset: 0.3em;
+  text-shadow: 0 1px 4px #000a;
+}
+#home .stage-tools .hd-link:is(:hover, :focus-visible) {
+  color: var(--mint);
+  text-decoration-color: currentColor;
+}
 .stage-tools .play i {
   width: 39px;
 }
@@ -445,6 +459,42 @@ header .drawer a[aria-current] {
   }
   .market-pane .motif {
     width: min(100%, 30vh);
+  }
+}
+@media (max-width: 920px) and (min-width: 701px) and (min-aspect-ratio: 4/5), (max-width: 700px) and (orientation: landscape) {
+  #home .takes:has(.play),
+  #home .takes:has(.play) .film-tabs {
+    gap: 2vw;
+    font-size: 13px;
+  }
+  #home .takes:has(.play) .theme:after {
+    display: none;
+  }
+  #home .stage-tools {
+    gap: 12px;
+  }
+  #home .stage-tools .play {
+    font-size: 13px !important;
+    gap: 6px;
+  }
+  #home .stage-tools .play i {
+    width: 28px;
+  }
+}
+@media (max-width: 380px), (max-width: 700px) and (orientation: landscape) {
+  #home .play time {
+    display: none;
+  }
+}
+@media (max-width: 700px) and (orientation: landscape) {
+  #home {
+    min-height: 320px;
+  }
+  #home .takes .theme {
+    position: static;
+  }
+  #home .takes:has(.play) .film-tabs b {
+    display: none;
   }
 }
 /* Continue each film with a later frame, keeping the cover typography. */
