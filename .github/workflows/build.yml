@@ -12,7 +12,7 @@ permissions:
 
 env:
   IMAGE_NAME: ghcr.io/verdantflarehub/verdantflare-www
-  VERSION: www-1.4.0
+  VERSION: www-1.4.1
 
 concurrency:
   group: verdantflare-www-release
