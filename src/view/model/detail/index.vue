@@ -6,7 +6,7 @@ import { tCategory, tMarket, tModelName, tModelSummary } from "../i18n";
 import { isOriginalChinese, localizeCatalog } from "../../../catalog/localize";
 import CatalogData from "../../CatalogData.vue";
 import Icon from "../../Icon.vue";
-import { illustration } from "../../content/artwork";
+import { still } from "../../content/artwork";
 
 const props = defineProps({ modelId: String, locale: { type: String, default: "zh" } });
 const model = computed(() => getModelById(props.modelId));
@@ -58,7 +58,7 @@ const quotes = computed(() =>
           <p class="hint">{{ model.id }}</p>
           <p class="hint" v-if="hasOriginalChinese">{{ text("originalChinese") }}</p>
         </div>
-        <div class="photo"><img :src="illustration('models')" alt="" /></div>
+        <div class="photo"><img :src="still('cosmosCover')" alt="" /></div>
       </div>
       <div class="lines">
         <section class="line">

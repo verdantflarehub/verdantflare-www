@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import Icon from "../Icon.vue";
 import { hubHref } from "../../config/external";
-import { illustration } from "./artwork";
+import { still } from "./artwork";
 import { pages } from "./pages";
 import TakeComparison from "./TakeComparison.vue";
 
@@ -10,18 +10,6 @@ const props = defineProps({ page: String, locale: String });
 const t = (zh, en) => (props.locale === "en" ? en : zh);
 const content = computed(() => pages(t)[props.page]);
 const headings = computed(() => content.value.title.split("|"));
-const shots = computed(() =>
-  props.page === "solution-video"
-    ? [
-        ["wide", t("01　远景 · 站台上只剩她一个人", "01　Wide · Alone on the platform")],
-        ["turn", t("02　近景 · 她听见了列车声", "02　Close-up · She hears a train")],
-      ]
-    : [
-        ["wide", t("参考 · 站台远景", "Reference · Platform")],
-        ["cut", t("采用 · 近景 B", "Selected · Take B")],
-        ["hand", t("下一镜 · 握伞的手", "Next shot · Her hand")],
-      ],
-);
 </script>
 
 <template>
@@ -67,19 +55,14 @@ const shots = computed(() =>
         </template>
       </div>
       <div v-if="content.feature" class="photo">
-        <img :src="illustration(content.feature.image)" :alt="content.feature.alt" />
+        <img :src="still(content.feature.image)" :alt="content.feature.alt" />
       </div>
     </section>
 
-    <div
-      v-if="page === 'solution-video' || page === 'solution-creator'"
-      :class="page === 'solution-video' ? 'pair shots' : 'trio track'"
-    >
-      <figure v-for="[id, caption] in shots" :key="id">
-        <div class="photo"><img loading="lazy" :src="illustration(id)" :alt="caption" /></div>
-        <figcaption>
-          <span v-if="id === 'cut'"><Icon name="check" /></span> {{ caption }}
-        </figcaption>
+    <div v-if="content.shots" :class="page === 'solution-video' ? 'pair shots' : 'trio track'">
+      <figure v-for="[id, caption] in content.shots" :key="id">
+        <div class="photo"><img loading="lazy" :src="still(id)" :alt="caption" /></div>
+        <figcaption>{{ caption }}</figcaption>
       </figure>
     </div>
     <div v-if="content.rows.length" class="lines" :id="page === 'developers' ? 'steps' : undefined">

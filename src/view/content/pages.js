@@ -8,8 +8,8 @@ export const pages = (t) => ({
     feature: {
       label: t("咨询部署", "Plan deployment"),
       href: "/contact",
-      image: "enterprise",
-      alt: t("调色台与项目监视器", "A color grading workstation"),
+      image: "stage",
+      alt: t("《虚拟偶像篇》六位成员站上同一个舞台", "Six performers share the stage in Virtual Idols"),
     },
     rows: [
       [
@@ -31,21 +31,26 @@ export const pages = (t) => ({
   "solution-creator": {
     title: t("留住这一版。|接着拍下一镜。", "Keep this take.|Build on it."),
     lead: t(
-      "选中近景 B，下一镜就从那把红伞开始。",
-      "Take B keeps the red umbrella. Use it as the reference for the next shot.",
+      "《情感篇》里，一整面照片墙，留下了她不同时候的模样。",
+      "In Memory, a wall of photographs holds portraits of her across the years.",
     ),
     feature: {
       label: t("浏览应用目录", "Browse apps"),
       href: "/apps",
-      image: "hand",
-      alt: t("握伞的手", "Holding the umbrella"),
+      image: "wall",
+      alt: t("她站在一整面老照片前", "She stands before a wall of photographs"),
     },
+    shots: [
+      ["paper", t("画纸上 · 她的眉眼", "On paper · Her eyes")],
+      ["print", t("暗房里 · 照片显影", "In the darkroom · A face emerges")],
+      ["smile", t("雪夜里 · 相视一笑", "In the snow · A shared smile")],
+    ],
     rows: [
       [
         t("选好参考", "Choose a reference"),
         t(
-          "在项目中保留采用的版本和原始参考。改拍手部特写时，能查到伞的颜色和来源。",
-          "Keep the chosen version with its source so you can check the umbrella when framing her hand.",
+          "把选中的相片和最初的画像一起留在项目里。拍到雪夜那一场，还能对照她回头时的神情。",
+          "Keep the chosen print and the original portrait in the project. When you frame the snowy night, look back at her expression as she turned.",
         ),
       ],
       [
@@ -58,30 +63,34 @@ export const pages = (t) => ({
     ],
   },
   "solution-video": {
-    title: t("先让观众看见|她的等待。", "Show the wait|before the face."),
+    title: t("从江边，|望到宇宙。", "From the river|to the stars."),
     lead: t(
-      "青焰把这场等待拆成两个镜头：先看空旷的站台，再看她听见列车声时的表情。",
-      "VerdantFlare breaks this moment into two shots: the empty platform, then her face as she hears a train.",
+      "《科幻篇》里，孩子抬头看烟花。再看见他时，舷窗外已是漂浮的群山。",
+      "In Sci-Fi, a child looks up at fireworks. When we see him again, mountains drift past his spaceship window.",
     ),
     feature: {
       label: t("查看模型能力", "Explore models"),
       href: "/models",
-      image: "turn",
-      alt: t("女孩听见列车声，转头望去", "She turns as a train approaches"),
+      image: "helmet",
+      alt: t("戴头盔的孩子望向舷窗外的浮岛", "A child in a helmet looks out at floating islands"),
     },
+    shots: [
+      ["river", t("01　江面上，烟花散开", "01　Fireworks over the river")],
+      ["ark", t("02　飞船穿过星门", "02　Through the ring gate")],
+    ],
     rows: [
       [
         t("景别", "Framing"),
         t(
-          "远景留出空荡的站台。切近之后，观众才看清她一直在听。",
-          "The wide shot leaves the platform empty. Move closer to show her listening.",
+          "远景里，烟花照亮整条江。切到近处，才看清孩子望向夜空的眼睛。",
+          "In the wide shot, fireworks light up the river. A close-up reveals the child looking up.",
         ),
       ],
       [
         t("切点", "The cut"),
         t(
-          "在列车声响起时切到她的脸。对照两个近景，保留红伞。",
-          "Cut to her face as the train approaches. Compare the two takes and keep the red umbrella.",
+          "烟花亮起，飞船启航。隔着两个世界，孩子的目光把这场戏连了起来。",
+          "A firework flares. A ship takes off. The child’s gaze connects the two worlds.",
         ),
         "#compare",
         t("对照 A / B", "Compare A / B"),

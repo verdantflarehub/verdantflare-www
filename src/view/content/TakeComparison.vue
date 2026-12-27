@@ -1,54 +1,54 @@
 <script setup>
 import { computed, ref } from "vue";
-import { illustration } from "./artwork";
+import { still } from "./artwork";
 const props = defineProps({ locale: String });
 const t = (zh, en) => (props.locale === "en" ? en : zh);
-const chosen = ref(true);
-const aText = computed(() => t("近景 A · 伞变黑了", "A · The umbrella turned black"));
-const bText = computed(() => t("近景 B · 保留红伞", "B · Still red"));
+const showB = ref(true);
+const aText = computed(() => t("A · 江边的孩子", "A · By the river"));
+const bText = computed(() => t("B · 舷窗前的孩子", "B · At the window"));
 </script>
 
 <template>
   <section class="cut" id="compare">
     <div class="row tale">
       <div>
-        <h2>{{ t("下一镜，从这一帧开始。", "This frame starts the next shot.") }}</h2>
-        <p>{{ t("镜头再近一点，红伞别变。", "Move in closer. Keep the red umbrella.") }}</p>
+        <h2>{{ t("同一双眼睛，两个世界。", "Two worlds, one gaze.") }}</h2>
+        <p>{{ t("从烟花亮起，到看见第一座浮岛。", "From the first firework to the first floating island.") }}</p>
       </div>
-      <div class="switch" role="group" :aria-label="t('对照近景', 'Compare takes')">
-        <button type="button" :aria-pressed="!chosen" @click="chosen = false">{{ t("近景 A", "Take A") }}</button>
-        <button type="button" :aria-pressed="chosen" @click="chosen = true">{{ t("近景 B", "Take B") }}</button>
+      <div class="switch" role="group" :aria-label="t('对照近景', 'Compare shots')">
+        <button type="button" :aria-pressed="!showB" @click="showB = false">{{ t("镜头 A", "Shot A") }}</button>
+        <button type="button" :aria-pressed="showB" @click="showB = true">{{ t("镜头 B", "Shot B") }}</button>
       </div>
     </div>
     <div class="comparison">
       <div class="photo">
-        <img loading="lazy" :src="illustration(chosen ? 'cut' : 'black')" :alt="chosen ? bText : aText" />
+        <img loading="lazy" :src="still(showB ? 'window' : 'boy')" :alt="showB ? bText : aText" />
       </div>
       <div class="compare-side">
         <figure
           v-for="[id, label] in [
-            ['wide', t('参考 · 站台远景', 'Reference · The platform')],
-            [chosen ? 'black' : 'cut', chosen ? aText : bText],
+            ['spark', t('转场 · 青色烟花', 'Cut · Firework')],
+            [showB ? 'boy' : 'window', showB ? aText : bText],
           ]"
           :key="id"
         >
           <figcaption>{{ label }}</figcaption>
-          <div class="photo"><img loading="lazy" :src="illustration(id)" :alt="label" /></div>
+          <div class="photo"><img loading="lazy" :src="still(id)" :alt="label" /></div>
         </figure>
       </div>
     </div>
     <div class="choice" aria-live="polite">
-      <strong>{{ chosen ? t("采用 B", "Selected B") : t("对照 A", "Viewing A") }}</strong>
+      <strong>{{ showB ? bText : aText }}</strong>
       <span>{{
-        chosen
-          ? t("景别更近，仍是原来的红伞。", "A closer shot, with the same red umbrella.")
-          : t("伞变黑了。团队采用的仍是 B。", "The umbrella turned black. The team kept B.")
+        showB
+          ? t("头盔里，他正望着窗外的浮岛。", "Now in a helmet, he watches the islands drift by.")
+          : t("江边，他说想去宇宙看看。", "On the riverbank, he says he wants to see the universe.")
       }}</span>
     </div>
     <div class="meta">
-      <span>{{ t("镜头 07", "Shot 07") }}</span
-      ><span>{{ t("参考：站台远景", "Source: platform wide shot") }}</span
-      ><span>{{ t("下一镜：沿用红伞造型", "Next shot: keep the red umbrella") }}</span>
+      <span>{{ t("青焰宣传片 · 科幻篇", "VerdantFlare · Sci-Fi") }}</span>
+      <span>A　00:19.2</span>
+      <span>B　00:49.7</span>
     </div>
   </section>
 </template>

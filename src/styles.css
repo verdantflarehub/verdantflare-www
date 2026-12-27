@@ -349,7 +349,7 @@ figure {
   position: relative;
   border-radius: var(--radius);
   overflow: hidden;
-  aspect-ratio: 16/9;
+  aspect-ratio: 1240 / 570;
   background: var(--wash);
 }
 .photo img {
@@ -372,9 +372,6 @@ figcaption span {
 .trio {
   margin-top: clamp(26px, 3.1vw, 60px);
 }
-.shots .photo {
-  aspect-ratio: 1.87;
-}
 .trio {
   grid-template-columns: repeat(3, 1fr);
 }
@@ -390,20 +387,16 @@ figcaption span {
   margin-top: 14px;
 }
 .comparison {
-  grid-template-columns: 2.85fr 1fr;
+  grid-template-columns: 2.65fr 1fr;
   gap: 24px;
   align-items: stretch;
 }
 .comparison > .photo {
-  aspect-ratio: auto;
-  min-height: 100%;
-}
-.comparison > .photo img {
-  position: absolute;
-  inset: 0;
+  align-self: center;
 }
 .compare-side {
   display: grid;
+  align-content: space-between;
   gap: 18px;
 }
 .compare-side figcaption {
@@ -452,18 +445,12 @@ figcaption span {
   left: -2.35vw;
   transform: rotate(45deg);
 }
-.track .photo {
-  aspect-ratio: 1.25;
-}
 .track figcaption {
   font-size: clamp(15px, 1.23vw, 22px);
   color: var(--ink);
 }
 .markets .trio {
   gap: 22px;
-}
-.markets .photo {
-  aspect-ratio: 1.6;
 }
 .markets h3 {
   margin-top: 0.86em;
@@ -543,9 +530,6 @@ footer .brand {
 .split h1 {
   line-height: 1.31;
 }
-.split .photo {
-  aspect-ratio: 1.58;
-}
 .lines,
 .appgrid,
 .legal {
@@ -622,30 +606,13 @@ footer .brand {
   object-fit: contain;
   border-radius: inherit;
 }
-.app-art {
-  display: grid;
-  place-items: center;
-  background: linear-gradient(140deg, var(--wash), var(--page) 170%);
-  border: 1px solid var(--line);
-}
 .app-art .stamp {
-  width: 31%;
-  font-size: clamp(28px, 4vw, 66px);
-  background: none;
-}
-.app-art .stamp img {
-  border-radius: 15%;
-}
-.app-art > img {
-  position: absolute;
-  inset: 0;
-  object-position: right center;
-}
-.app-art.illustrated .stamp {
   position: absolute;
   left: 12px;
   top: 12px;
   width: 36px;
+  font-size: 18px;
+  color: #005541;
   border-radius: 8px;
   background: #ffffffed;
   padding: 3px;
@@ -983,9 +950,6 @@ footer .brand {
     grid-template-columns: 1fr;
     gap: 12px;
   }
-  .comparison > .photo {
-    aspect-ratio: 16/9;
-  }
   .compare-side {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
@@ -995,6 +959,9 @@ footer .brand {
   }
   .choice {
     font-size: 18px;
+    flex-direction: column;
+    gap: 4px;
+    text-wrap: pretty;
   }
   .meta {
     gap: 7px;
@@ -1003,9 +970,6 @@ footer .brand {
   .meta span + span {
     border: 0;
     padding: 0;
-  }
-  .track .photo {
-    aspect-ratio: 1.78;
   }
   .track figure + figure:before {
     display: none;

@@ -8,7 +8,7 @@ import ThemeButton from "../ThemeButton.vue";
 import FilmFrames from "./FilmFrames.vue";
 import FilmViewer from "./FilmViewer.vue";
 import { films, markets } from "./films";
-import { illustration, still } from "./artwork";
+import { still } from "./artwork";
 
 const props = defineProps({ locale: { type: String, default: "zh" } });
 const t = (zh, en) => (props.locale === "en" ? en : zh);
@@ -42,7 +42,9 @@ function select(id) {
   try {
     const filmHash = list.value.some((f) => location.hash === "#" + f.id);
     history.replaceState({ ...history.state, film: id }, "", filmHash ? "#" + id : location.href);
-  } catch { /* Browsing must still work without history storage. */ }
+  } catch {
+    /* Browsing must still work without history storage. */
+  }
 }
 
 function navigateFilms(event, i) {
@@ -226,14 +228,14 @@ const enlarge = (item, button) => viewer.value.open(item, button);
       <h2>{{ t("三类市场", "Markets") }}</h2>
       <div class="trio">
         <a
-          v-for="[id, label, desc, cta, alt] in markets(t)"
+          v-for="[id, label, desc, cta, frame, alt] in markets(t)"
           :key="id"
           class="market"
           :href="hubHref(paths[id], { entry: 'home-' + id })"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <div class="photo"><img :src="illustration(id)" :alt="alt" loading="lazy" /></div>
+          <div class="photo"><img :src="still(frame)" :alt="alt" loading="lazy" /></div>
           <h3>{{ label }}</h3>
           <p>{{ desc }}</p>
           <span class="link">{{ cta }}<Icon name="next" /></span>
