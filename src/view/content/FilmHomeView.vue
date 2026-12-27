@@ -1,71 +1,73 @@
 <script setup>
-import { computed, nextTick, ref, watch } from "vue";
+import { computed, ref } from "vue";
 import { hubHref } from "../../config/external";
 import { screenings } from "../../config/screenings";
 import { filmHref } from "./filmNavigation";
+import { useFilmPaging } from "./useFilmPaging";
 import Icon from "../Icon.vue";
 import ThemeButton from "../ThemeButton.vue";
 import FilmFrames from "./FilmFrames.vue";
 import FilmViewer from "./FilmViewer.vue";
-import { films, markets } from "./films";
+import { films, markets, systemCopy, marketCopy } from "./films";
 import { still } from "./artwork";
+import marketArt from "../../assets/films/marketArt.png";
 
 const props = defineProps({ locale: { type: String, default: "zh" }, section: String, selected: String });
-const emit = defineEmits(["select"]);
+const emit = defineEmits(["select", "navigate"]);
+const { stage, story, step, next, turn, touchStart, touchEnd, keydown, readingEdges } = useFilmPaging(props, emit);
 const t = (zh, en) => (props.locale === "en" ? en : zh);
 const list = computed(() => films(t));
-const paths = { models: "/api/models", apps: "/market", skills: "/skills" };
 const film = computed(() => list.value.find((f) => f.id === props.selected));
-const nextFilm = computed(() => list.value[(list.value.indexOf(film.value) + 1) % list.value.length]);
-const title = computed(() => film.value.title.split("|"));
 const viewer = ref(null);
-const storyTabs = ref(null);
-const unavailable = ref([]);
-
-// The labels change width with the language, viewport and loaded fonts.
-watch(
-  [storyTabs, () => props.selected],
-  ([tabs], _, onCleanup) => {
-    if (!tabs) return;
-    const active = tabs.querySelector('[aria-pressed="true"]');
-    const align = () => {
-      tabs.style.setProperty("--start", active.offsetLeft + "px");
-      tabs.style.setProperty("--length", active.offsetWidth + "px");
-    };
-    align();
-    const sizes = new ResizeObserver(align);
-    sizes.observe(tabs);
-    for (const tab of tabs.children) sizes.observe(tab);
-    onCleanup(() => sizes.disconnect());
-  },
-  { flush: "post" },
-);
-
-function select(id) {
-  if (id !== props.selected) emit("select", id);
-}
-
-async function advance() {
-  select(nextFilm.value.id);
-  await nextTick();
-  storyTabs.value.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
-}
-
-function inspectShot(index, opener) {
-  const gallery = film.value.shots.map(([id, , title]) => ({ title, image: still(id) }));
-  viewer.value.open({ gallery, index }, opener);
-}
+const reading = computed(() => props.section === "read");
+const pageId = computed(() => ({ showcase: "home", read: "how" })[props.section] || props.section);
+const content = computed(() => {
+  const f = film.value;
+  const zh = props.locale === "zh";
+  switch (props.section) {
+    case "showcase":
+      return { title: f.title, lead: f.intro };
+    case "how": {
+      const [title, lead] = f.prose;
+      return {
+        title: zh ? title.replaceAll("，", "，|").replace(/。(?!$)/, "。|") : title,
+        lead: zh && f.id === "memory" ? lead.replace("。先", "。|先").replace("，她抬", "，|她抬") : lead,
+        image: f.storyFrames[0],
+      };
+    }
+    case "read":
+      return { title: f.story, image: f.storyFrames[1] };
+    case "assets":
+      return { title: zh ? f.world.replace("，", "，|") : f.world, lead: f.note, image: f.refs[2][0] };
+    case "system": {
+      const [image, title] = systemCopy(t)[f.id];
+      return {
+        image,
+        title,
+        lead: t(
+          "在 Studio 里和团队看片、选版本，在关联的 Station 上运行工具。使用外部模型前，先确认要发送哪些素材和费用。",
+          "Review takes and choose versions in Studio. Run tools on a connected Station. Before using an external model, check what you send and how much it costs.",
+        ),
+      };
+    }
+    case "markets": {
+      const [title, lead] = marketCopy(t)[f.id];
+      return { title, lead };
+    }
+  }
+});
 
 function navigateFilms(event, i) {
   const count = list.value.length;
-  const next = { ArrowLeft: (i + count - 1) % count, ArrowRight: (i + 1) % count, Home: 0, End: count - 1 }[event.key];
-  if (next === undefined) return;
+  const index = { ArrowLeft: (i + count - 1) % count, ArrowRight: (i + 1) % count, Home: 0, End: count - 1 }[event.key];
+  if (index === undefined) return;
   event.preventDefault();
-  event.currentTarget.parentElement.querySelectorAll(".film-tab")[next].focus({ preventScroll: true });
-  select(list.value[next].id);
+  event.currentTarget.parentElement.querySelectorAll(".film-tab")[index].focus({ preventScroll: true });
+  emit("select", list.value[index].id);
 }
 
-function watchFilm(f, opener) {
+function watchFilm(opener) {
+  const f = film.value;
   viewer.value.open(
     {
       title: f.name + " · " + f.time,
@@ -76,179 +78,120 @@ function watchFilm(f, opener) {
     opener,
   );
 }
-const watchLabel = (f) => t("看正片 · ", "Watch ") + f.name + " " + f.time;
-const enlarge = (item, button) => viewer.value.open(item, button);
+
+function enlarge(opener) {
+  const f = film.value;
+  if (props.section === "system") {
+    const frame = content.value.image;
+    const [, time, caption] = f.refs.find(([id]) => id === frame) ?? [
+      "desk",
+      "01:52",
+      t("创作者的工作台", "At the editing desk"),
+    ];
+    viewer.value.open({ title: [f.name, caption, time].join(" · "), image: still(frame) }, opener);
+    return;
+  }
+  const shots = reading.value ? f.shots : f.refs;
+  const gallery = shots.map(([id, time, caption]) => ({ title: caption + " · " + time, image: still(id) }));
+  viewer.value.open({ gallery, index: reading.value ? 0 : shots.length - 1 }, opener);
+}
 </script>
 
 <template>
-  <main tabindex="-1">
-    <section v-if="section === 'showcase'" class="opening" id="home">
-      <Transition name="shot">
-        <div :key="film.id" :class="['cel', film.id]" :style="film.focus">
-          <img :src="still(film.frames[0])" :alt="film.alt" fetchpriority="high" />
+  <main ref="stage" class="film-stage" :style="{ '--page-step': step }" tabindex="-1" @keydown="keydown">
+    <Transition name="page" @before-leave="(el) => (el.inert = true)">
+      <section
+        :key="section"
+        :id="pageId"
+        :data-film="selected"
+        :class="['opening', 'chapter-cover', reading ? 'film-reading' : pageId]"
+        @touchstart.passive="touchStart"
+        @touchend.passive="touchEnd"
+      >
+        <div v-if="section === 'markets'" class="market-grid">
+          <a
+            v-for="[id, label, path] in markets(t)"
+            :key="id"
+            :class="['market-pane', id]"
+            :href="hubHref(path, { entry: 'home-' + id })"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="motif" aria-hidden="true"
+              ><img :src="marketArt" alt="" @error="$event.target.hidden = true"
+            /></span>
+            <span>{{ label }}<Icon name="next" /></span>
+          </a>
         </div>
-      </Transition>
-      <Transition name="angle">
-        <div :key="film.id" class="wings" :class="{ eyes: film.id === 'memory' }" aria-hidden="true">
-          <div v-for="(pos, i) in film.angles" :key="i" class="slit">
-            <picture>
-              <source media="(min-width:701px) and (min-aspect-ratio:5/4)" :srcset="still(film.frames[i + 1])" />
-              <img
-                src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
-                :style="{ objectPosition: pos + '% 50%' }"
-                alt=""
-              />
-            </picture>
+        <FilmFrames v-else :film="film" :image="content.image" />
+
+        <div :id="reading ? 'story-body' : undefined" class="chapter-copy">
+          <h1 aria-live="polite">
+            <template v-for="(line, i) in content.title.split('|')" :key="i"><br v-if="i" />{{ line }}</template>
+          </h1>
+          <div v-if="reading" :key="film.id" ref="story" class="story-copy" @scroll.passive="readingEdges">
+            <p v-for="paragraph in film.prose.slice(2)" :key="paragraph">{{ paragraph }}</p>
           </div>
+          <p v-else>
+            <template v-for="(line, i) in content.lead.split('|')" :key="i"><br v-if="i" />{{ line }}</template>
+          </p>
+          <component
+            :is="next ? 'a' : 'button'"
+            :href="next ? filmHref(next, selected) : undefined"
+            @click="turn(1, $event)"
+          >
+            <span class="cue-link"
+              ><i><Icon name="down" /></i>{{ t("继续阅读", "Read on") }}</span
+            >
+          </component>
         </div>
-      </Transition>
-      <div class="titles">
-        <h1 aria-live="polite" aria-atomic="true">
-          <span :key="film.id" class="cue">{{ title[0] }}<br />{{ title[1] }}</span>
-        </h1>
-        <button
-          v-if="screenings[film.id]"
-          type="button"
-          class="play"
-          :aria-label="watchLabel(film)"
-          @click="watchFilm(film, $event.currentTarget)"
-        >
-          <i aria-hidden="true"></i>{{ t("看正片", "Watch film") }} <time>{{ film.time }}</time>
-        </button>
-        <a v-else :href="filmHref('how', selected)" class="play story-link"
-          ><Icon name="down" />{{ t("看创作故事", "Explore the story") }}</a
-        >
-      </div>
-      <div class="takes" role="group" :aria-label="t('切换作品', 'Choose a film')">
-        <ThemeButton :locale="locale" />
-        <button
-          v-for="(f, i) in list"
-          :key="f.id"
-          type="button"
-          class="film-tab"
-          :aria-pressed="selected === f.id"
-          @click="select(f.id)"
-          @keydown="navigateFilms($event, i)"
-        >
-          <b>0{{ i + 1 }}</b
-          >{{ f.name }}
-        </button>
-        <a :href="filmHref('how', selected)" :aria-label="t('创作方式', 'Creative Process')"><Icon name="down" /></a>
-      </div>
-    </section>
-    <section v-else-if="section === 'how'" class="film-reading" id="how">
-      <div class="story-page">
-        <div class="story-head">
-          <h1>{{ t("创作方式", "Creative Process") }}</h1>
-          <div ref="storyTabs" class="story-tabs" role="group" :aria-label="t('切换创作故事', 'Choose a story')">
+        <div class="takes">
+          <ThemeButton :locale="locale" />
+          <div class="film-tabs" role="group" :aria-label="t('切换主题', 'Choose a theme')">
             <button
               v-for="(f, i) in list"
               :key="f.id"
               type="button"
               class="film-tab"
               :aria-pressed="selected === f.id"
-              @click="select(f.id)"
+              @click="emit('select', f.id)"
               @keydown="navigateFilms($event, i)"
             >
-              {{ f.name }}
+              <b>0{{ i + 1 }}</b
+              ><span class="film-name">{{ f.name }}</span>
             </button>
           </div>
-        </div>
-        <article :key="film.id" class="story-spread">
-          <div class="story-aside">
-            <div class="story-title">
-              <h2 aria-live="polite">{{ film.story }}</h2>
-              <p class="story-intro">{{ film.intro }}</p>
-            </div>
-            <div class="story-stills">
-              <button
-                v-for="([id, , alt], index) in film.shots"
-                :key="id"
-                type="button"
-                aria-haspopup="dialog"
-                :aria-label="t('放大：', 'Enlarge: ') + alt"
-                :disabled="unavailable.includes(id)"
-                @click="inspectShot(index, $event.currentTarget)"
-              >
-                <span v-if="unavailable.includes(id)">{{ alt }}</span>
-                <img v-else :src="still(id)" :alt="alt" @error="unavailable.push(id)" />
-              </button>
-            </div>
+          <div class="stage-tools">
+            <button
+              v-if="section === 'showcase' && screenings[selected]"
+              class="play"
+              type="button"
+              :aria-label="t('看正片 · ', 'Watch ') + film.name + ' ' + film.time"
+              @click="watchFilm($event.currentTarget)"
+            >
+              <i aria-hidden="true"></i>{{ t("看正片", "Watch film") }} <time>{{ film.time }}</time>
+            </button>
+            <a v-if="reading" :href="filmHref('how', selected)" @click="emit('navigate', 'how', $event)"
+              ><Icon name="back" />{{ t("返回创作方式", "Back to process") }}</a
+            >
+            <button
+              v-if="reading || section === 'assets' || section === 'system'"
+              type="button"
+              aria-haspopup="dialog"
+              @click="enlarge($event.currentTarget)"
+            >
+              {{ reading ? t("查看剧照", "Film stills") : t("查看原图", "View original") }}<Icon name="expand" />
+            </button>
+            <a v-if="section === 'system'" href="/solutions/enterprise"
+              >{{ t("了解团队部署", "Team deployment") }}<Icon name="arrow"
+            /></a>
+            <a v-if="section === 'markets'" href="/contact"
+              >{{ t("联系青焰团队", "Contact our team") }}<Icon name="arrow"
+            /></a>
           </div>
-          <div class="story-copy">
-            <p v-for="(paragraph, i) in film.prose" :key="i">
-              <template v-if="i === 0 && locale === 'zh'">
-                <span v-for="phrase in paragraph.match(/[^，。？]+[，。？]?/g)" :key="phrase">{{ phrase }}</span>
-              </template>
-              <template v-else>{{ paragraph }}</template>
-            </p>
-          </div>
-        </article>
-        <div class="story-end">
-          <a :href="filmHref('showcase', selected)">{{ t("回到作品展映", "Back to Works") }}</a>
-          <button type="button" @click="advance">
-            {{ t("下一篇", "Next") }} <strong>{{ nextFilm.name }}</strong>
-          </button>
         </div>
-      </div>
-    </section>
-    <section v-else-if="section === 'assets'" class="wrap chapter" id="assets">
-      <h1>{{ t("数字世界", "Digital World") }}</h1>
-      <div class="editorial reverse">
-        <div>
-          <h2>{{ film.world }}</h2>
-          <p>{{ film.note }}</p>
-        </div>
-        <FilmFrames :locale="locale" :shots="film.refs" @enlarge="enlarge" />
-      </div>
-    </section>
-    <section v-else-if="section === 'system'" class="wrap chapter" id="system">
-      <h1>Film AI OS</h1>
-      <div class="editorial">
-        <div>
-          <h2>{{ t("回到创作者的桌前。", "Back at the creator’s desk.") }}</h2>
-          <p>
-            {{
-              t(
-                "在 Studio 里和团队看片、选版本，在关联的 Station 上运行工具。使用外部模型前，先确认要发送哪些素材和费用。",
-                "Review takes and choose versions in Studio. Run tools on a connected Station. Before using an external model, check what you send and how much it costs.",
-              )
-            }}
-          </p>
-          <a class="link" href="/solutions/enterprise"
-            >{{ t("了解团队部署", "Explore team deployment") }}<Icon name="arrow"
-          /></a>
-        </div>
-        <FilmFrames
-          :locale="locale"
-          :shots="[['desk', '01:52', t('情感篇 · 创作者的工作台', 'Memory · The creator’s desk')]]"
-          @enlarge="enlarge"
-        />
-      </div>
-    </section>
-
-    <section v-else class="markets wrap" id="markets">
-      <h1>{{ t("三类市场", "Markets") }}</h1>
-      <div class="trio">
-        <a
-          v-for="[id, label, desc, cta, frame, alt] in markets(t)"
-          :key="id"
-          class="market"
-          :href="hubHref(paths[id], { entry: 'home-' + id })"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="photo"><img :src="still(frame)" :alt="alt" loading="lazy" /></div>
-          <h2>{{ label }}</h2>
-          <p>{{ desc }}</p>
-          <span class="link">{{ cta }}<Icon name="next" /></span>
-        </a>
-      </div>
-      <div class="row banner">
-        <h2>{{ t("想在自己的环境里制作？", "Want to work in your own environment?") }}</h2>
-        <a href="/contact" class="btn">{{ t("联系青焰团队", "Contact our team") }}</a>
-      </div>
-    </section>
+      </section>
+    </Transition>
     <FilmViewer ref="viewer" :locale="locale" />
   </main>
 </template>

@@ -12,7 +12,7 @@ permissions:
 
 env:
   IMAGE_NAME: ghcr.io/verdantflarehub/verdantflare-www
-  VERSION: ${{ github.ref == 'refs/heads/dev' && 'www-1.3.12-dev.1' || 'www-1.3.12' }}
+  VERSION: www-1.4.0
 
 concurrency:
   group: verdantflare-www-release
@@ -20,6 +20,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/release'
     name: Build html and image
     runs-on: ubuntu-latest
 
@@ -38,8 +39,8 @@ jobs:
 
       - name: Build html
         env:
-          VITE_HUB_URL: ${{ github.ref == 'refs/heads/dev' && 'https://hub.dev.verdantflarehub.com' || 'https://hub.verdantflare.ai' }}
-          VITE_LOGIN_URL: ${{ github.ref == 'refs/heads/dev' && 'https://login.dev.verdantflarehub.com/sign-in' || 'https://login.verdantflare.ai/sign-in' }}
+          VITE_HUB_URL: https://hub.verdantflare.ai
+          VITE_LOGIN_URL: https://login.verdantflare.ai/sign-in
         run: npm run build
 
       - name: Set up Docker Buildx

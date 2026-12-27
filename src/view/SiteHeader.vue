@@ -5,7 +5,7 @@ import { hubHref, loginHref } from "../config/external";
 import Icon from "./Icon.vue";
 
 const props = defineProps({ film: String, home: Boolean, locale: String, signedIn: Boolean, active: String });
-defineEmits(["toggleLocale"]);
+defineEmits(["toggleLocale", "navigate"]);
 const t = (zh, en) => (props.locale === "en" ? en : zh);
 const chapters = computed(() => [
   ["showcase", t("作品展映", "Works")],
@@ -48,15 +48,24 @@ onUnmounted(() => {
 <template>
   <header :class="{ overlay: home }">
     <div class="bar row wrap">
-      <a :href="filmHref('home', film)" class="brand" :aria-label="t('青焰首页', 'VerdantFlare home')">
+      <a
+        :href="filmHref('home', film)"
+        class="brand"
+        @click="$emit('navigate', 'showcase', $event)"
+        :aria-label="t('青焰首页', 'VerdantFlare home')"
+      >
         <img src="/brand/verdantflare-logo.png" alt="" />
-        <span class="desktop">VerdantFlare</span><span class="phone">{{ t("青焰", "VF") }}</span>
+        <span v-if="home" class="wordmark">Verdant<span>Flare</span></span>
+        <template v-else
+          ><span class="desktop">VerdantFlare</span><span class="phone">{{ t("青焰", "VF") }}</span></template
+        >
       </a>
       <nav class="nav" :aria-label="t('主导航', 'Navigation')">
         <a
           v-for="[id, title] in chapters"
           :key="id"
           :href="filmHref(id, film)"
+          @click="$emit('navigate', id, $event)"
           :aria-current="id === active ? 'page' : undefined"
           >{{ title }}</a
         >
@@ -86,6 +95,7 @@ onUnmounted(() => {
         v-for="[id, title] in chapters"
         :key="id"
         :href="filmHref(id, film)"
+        @click="$emit('navigate', id, $event)"
         :aria-current="id === active ? 'page' : undefined"
         >{{ title }}</a
       >

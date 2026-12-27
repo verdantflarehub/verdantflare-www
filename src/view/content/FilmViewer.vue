@@ -78,6 +78,7 @@ defineExpose({ open });
     <template v-if="frame">
       <img v-if="!failed" :src="frame.image" :alt="frame.title" @click="close" @error="failed = true" />
       <p v-else role="alert">{{ t("图片不可用", "Image unavailable") }} · {{ frame.title }}</p>
+      <small aria-live="polite">{{ frame.title }}</small>
       <div class="story-controls">
         <button type="button" @click="step(-1)">{{ t("上一张", "Previous") }}</button>
         <button type="button" autofocus @click="close">{{ t("关闭", "Close") }}</button>

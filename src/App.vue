@@ -181,7 +181,22 @@ const route = computed(() => {
 const feature = computed(() =>
   route.value.name === "home" ? filmLocation(currentHash.value, currentSearch.value) : null,
 );
-const isScreening = computed(() => feature.value?.section === "showcase");
+const activeChapter = computed(() => (feature.value?.section === "read" ? "how" : feature.value?.section));
+
+function goToSection(section, event) {
+  if (!feature.value || event?.ctrlKey || event?.altKey || event?.metaKey || event?.shiftKey || event?.button > 0)
+    return;
+  event?.preventDefault();
+  const from = feature.value.section;
+  if (from === section) return scrollToHash();
+  if (from === "read" && section === "how" && history.state?.fromHow) {
+    history.back();
+    return;
+  }
+  const href = filmHref(section, feature.value.film);
+  history.pushState({ fromHow: from === "how" && section === "read" }, "", href);
+  handleNavigation();
+}
 
 function selectFilm(id) {
   // Changing the work is not a page visit. Store it in this entry so Back and shared URLs agree.
@@ -206,12 +221,10 @@ watch(
 
 function updatePageTitle() {
   const english = locale.value === "en";
-  const page = isScreening.value
-    ? english
-      ? "Works"
-      : "作品展映"
-    : document.querySelector("main h1")?.innerText.replace(/\n/g, english ? " " : "");
-  const work = document.querySelector(".story-tabs [aria-pressed=true]")?.textContent;
+  const page =
+    document.querySelector("header .nav a[aria-current]")?.textContent ??
+    document.querySelector("main h1")?.innerText.replace(/\n/g, english ? " " : "");
+  const work = feature.value ? document.querySelector(".film-tab[aria-pressed=true] .film-name")?.textContent : "";
   const brand = english ? "VerdantFlare Film AI OS" : "青焰 Film AI OS";
   document.title = [work, page, brand].filter(Boolean).join(" | ");
 }
@@ -276,9 +289,14 @@ const scrollRouteToTop = () => {
 };
 
 const handleNavigation = () => {
+  const previous = feature.value;
   currentPath.value = window.location.pathname;
   currentHash.value = window.location.hash;
   currentSearch.value = window.location.search;
+  // Changing the film inside a story should also change the cover we return to.
+  if (previous?.section === "read" && feature.value?.section === "how" && previous.film !== feature.value.film) {
+    selectFilm(previous.film);
+  }
   scrollToHash();
   scrollRouteToTop();
   if (route.value.name === "external-login") {
@@ -312,9 +330,10 @@ onUnmounted(() => {
 <template>
   <SiteHeader
     :locale="locale"
-    :active="feature?.section"
+    :active="activeChapter"
     :film="feature?.film"
-    :home="isScreening"
+    :home="!!feature"
+    @navigate="goToSection"
     :signed-in="sessionState === 'authenticated'"
     @toggle-locale="toggleLocale"
   />
@@ -336,9 +355,10 @@ onUnmounted(() => {
     :section="feature.section"
     :selected="feature.film"
     @select="selectFilm"
+    @navigate="goToSection"
   />
-  <div v-if="!isScreening && route.name !== 'external-login'" class="wrap theme-slot">
+  <div v-if="!feature && route.name !== 'external-login'" class="wrap theme-slot">
     <ThemeButton :locale="locale" />
   </div>
-  <SiteFooter v-if="!isScreening" :locale="locale" :film="feature?.film" />
+  <SiteFooter v-if="feature?.section !== 'showcase'" :locale="locale" :film="feature?.film" />
 </template>

@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { screeningUrl } from "../src/config/screenings.js";
-import { filmHref, filmLocation } from "../src/view/content/filmNavigation.js";
-import { films, markets } from "../src/view/content/films.js";
+import { filmHref, filmLocation, screens } from "../src/view/content/filmNavigation.js";
+import { films, markets, marketCopy, systemCopy } from "../src/view/content/films.js";
 import { pages } from "../src/view/content/pages.js";
 
 test("unconfigured and non-public playback paths have no player", () => {
@@ -22,13 +22,16 @@ test("unconfigured and non-public playback paths have no player", () => {
 });
 
 test("each section keeps the selected work on a shared link", () => {
-  for (const section of ["showcase", "how", "assets", "system", "markets"]) {
+  for (const section of screens) {
     for (const { id: film } of films((zh) => zh)) {
       const link = new URL(filmHref(section, film), "https://example.org");
       assert.deepEqual(filmLocation(link.hash, link.search), { section, film });
     }
   }
   assert.equal(filmHref("how", "memory"), "/#how");
+  assert.equal(filmHref("read", "cosmos"), "/#how/read/cosmos");
+  assert.deepEqual(filmLocation("#how/read/idol", "?film=cosmos"), { section: "read", film: "idol" });
+  assert.deepEqual(screens, ["showcase", "how", "read", "assets", "system", "markets"]);
 });
 
 test("old links land on a single section and an unknown film defaults to Memory", () => {
@@ -62,6 +65,9 @@ test("each film has a matching cover, opening, story and world in both languages
       assert.ok(story.prose.every((paragraph) => paragraph.trim()));
     }
     assert.deepEqual(f.frames, en[i].frames);
+    assert.deepEqual(f.storyFrames, en[i].storyFrames);
+    assert.equal(new Set(f.storyFrames).size, 2);
+    assert.equal(f.name.endsWith("篇"), false);
     for (const rows of ["shots", "refs"]) {
       assert.equal(f[rows].length, 3);
       assert.deepEqual(
@@ -69,21 +75,26 @@ test("each film has a matching cover, opening, story and world in both languages
         en[i][rows].map((r) => r[0]),
       );
     }
-    for (const id of [...f.frames, f.id + "Cover", ...[...f.shots, ...f.refs].map((s) => s[0])]) {
+    for (const id of [...f.storyFrames, ...f.frames, f.id + "Cover", ...[...f.shots, ...f.refs].map((s) => s[0])]) {
       assert.ok(existsSync(new URL("../src/assets/films/" + id + ".jpg", import.meta.url)), id);
     }
   }
 });
 
-test("market and solution illustrations come from the three screenings in both languages", () => {
+test("each theme has a system shot and market copy; three direct Hub destinations stay unchanged", () => {
   for (const t of [(zh) => zh, (_, en) => en]) {
     const frames = Object.fromEntries(
       films(t).map((f) => [f.id, new Set([...f.frames, f.id + "Cover", ...[...f.shots, ...f.refs].map(([id]) => id)])]),
     );
-    const forMarket = { models: "cosmos", apps: "memory", skills: "idol" };
-    for (const [market, , , , frame, alt] of markets(t)) {
-      assert.ok(frames[forMarket[market]].has(frame), market);
-      assert.ok(alt);
+    assert.deepEqual(
+      markets(t).map(([, , path]) => path),
+      ["/api/models", "/market", "/skills"],
+    );
+    assert.ok(existsSync(new URL("../src/assets/films/marketArt.png", import.meta.url)));
+    for (const id of Object.keys(frames)) {
+      assert.ok(marketCopy(t)[id].every(Boolean));
+      const [frame, title] = systemCopy(t)[id];
+      assert.ok(title && existsSync(new URL("../src/assets/films/" + frame + ".jpg", import.meta.url)));
     }
     const content = pages(t);
     for (const [section, film] of Object.entries({ video: "cosmos", creator: "memory", enterprise: "idol" })) {

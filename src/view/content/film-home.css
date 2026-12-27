@@ -2,7 +2,7 @@
   --mint: #70ffd5;
   --edge: clamp(28px, 4.6vw, 108px);
   height: 100vh;
-  height: 100dvh;
+  height: 100svh;
   min-height: 525px;
   position: relative;
   isolation: isolate;
@@ -43,23 +43,22 @@
 }
 .cel {
   background: #040d13;
-  opacity: 1;
+  opacity: 0;
   transition: opacity 0.65s ease;
 }
-.shot-enter-from,
-.shot-leave-to {
-  opacity: 0;
+.cel.on {
+  opacity: 1;
 }
 .cel img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: var(--x) var(--y);
-  transform: scale(1);
+  transform: scale(1.045);
   transition: transform 1.05s cubic-bezier(0.22, 0.68, 0.25, 1);
 }
-.shot-enter-from img {
-  transform: scale(1.045);
+.cel.on img {
+  transform: scale(1);
 }
 .cel:after {
   content: "";
@@ -72,11 +71,11 @@
   width: 37%;
   right: -22%;
   display: flex;
-  opacity: 1;
+  opacity: 0;
   transition:
     opacity 0.6s ease,
     transform 0.8s ease;
-  transform: skewX(-14deg);
+  transform: skewX(-14deg) translateX(7%);
 }
 .wings.eyes {
   width: 44%;
@@ -118,18 +117,11 @@
   z-index: 1;
   pointer-events: none;
 }
-.titles,
 .takes {
   position: absolute;
   left: var(--edge);
   right: var(--edge);
   z-index: 2;
-}
-.titles {
-  top: 51%;
-  left: 7.1%;
-  transform: translateY(-50%);
-  width: fit-content;
 }
 .opening h1 {
   font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
@@ -148,13 +140,6 @@
   margin: clamp(22px, 5vh, 56px) 0 0 5px;
   font-size: clamp(16px, 1.37vw, 23px) !important;
   text-shadow: 0 1px 5px #0008;
-}
-.story-link svg {
-  width: 2.7em;
-  height: 2.7em;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  padding: 0.65em;
 }
 .play time {
   font:
@@ -194,8 +179,6 @@
   font-size: clamp(15px, 1.2vw, 22px);
 }
 .takes .film-tab {
-  min-width: 44px;
-  justify-content: center;
   min-height: 48px;
   display: inline-flex;
   align-items: center;
@@ -232,34 +215,12 @@
 .takes .film-tab:enabled:not([aria-pressed="true"]):hover {
   color: var(--mint);
 }
-.takes a {
-  font-size: 32px;
-  display: grid;
-  place-items: center;
-  margin-left: auto;
-  width: 48px;
-  height: 48px;
-}
-.cue {
-  display: block;
-  animation: cue 0.54s ease-out both;
-}
-@keyframes cue {
-  from {
-    opacity: 0.05;
-    transform: translateY(0.18em);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.takes .stage-tools a {
+  font-size: inherit;
 }
 @media (max-aspect-ratio: 5/4) {
   .wings {
     display: none;
-  }
-  .titles {
-    top: 58%;
   }
   .opening h1 {
     font-size: 6.9vw;
@@ -288,12 +249,6 @@
       linear-gradient(44deg, #020b1380, transparent 57%);
   }
 
-  .titles {
-    left: var(--edge);
-    top: auto;
-    transform: none;
-    bottom: 20%;
-  }
   .opening h1 {
     font-size: clamp(35px, min(10.7vw, 6.3svh), 72px);
     line-height: 1.32;
@@ -321,13 +276,8 @@
     gap: 0.52em;
     min-height: 44px;
   }
-  .takes a {
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    transform: translateX(-50%);
-    font-size: 23px;
-    height: 44px;
+  .takes .stage-tools {
+    font-size: 12px;
   }
 }
 @media (max-height: 550px) and (min-width: 701px) {
@@ -375,6 +325,18 @@ header.overlay .bar {
 .overlay .brand {
   font-size: clamp(18px, 1.55vw, 29px);
 }
+.brand .wordmark span {
+  color: #33d77c;
+}
+@media (max-width: 370px) {
+  .brand .wordmark {
+    font-size: clamp(14px, 4.5vw, 17px);
+  }
+  .bar:has(.wordmark) .login::before,
+  .bar:has(.wordmark) .login::after {
+    margin-inline: 6px;
+  }
+}
 .overlay .login {
   border-radius: 24px;
 }
@@ -408,90 +370,6 @@ header.overlay .bar {
   font-size: min(4.25vw, 8.7vh);
   letter-spacing: -0.035em;
   line-height: 1.13;
-}
-.chapter,
-.markets,
-.film-reading {
-  scroll-margin-top: 128px;
-}
-header:not(.overlay) nav a[aria-current="page"] {
-  color: var(--accent);
-}
-header.overlay nav a[aria-current="page"] {
-  font-weight: 550;
-}
-.chapter {
-  padding-block: var(--space);
-}
-.chapter h1,
-.markets h1 {
-  font-size: clamp(31px, 3.5vw, 64px);
-  line-height: 1.25;
-}
-.editorial {
-  display: grid;
-  grid-template-columns: 1fr 1.8fr;
-  gap: clamp(24px, 5vw, 96px);
-  margin-top: clamp(22px, 3.2vw, 62px);
-}
-.editorial > div {
-  min-width: 0;
-}
-.editorial h2 {
-  line-height: 1.45;
-  letter-spacing: -0.018em;
-  font-weight: 550;
-  font-size: clamp(23px, 2vw, 38px);
-}
-.editorial p,
-.editorial .link {
-  margin-top: 1.1em;
-}
-.frames figcaption {
-  display: flex;
-  align-items: center;
-  gap: 0.8em;
-  padding-top: 0.7em;
-}
-.frames time {
-  margin-left: auto;
-  font-size: 0.93em;
-  font-variant-numeric: tabular-nums;
-  color: var(--sub);
-}
-.frames button:hover + figcaption {
-  color: var(--accent);
-}
-.frames img {
-  aspect-ratio: 3840/1766;
-  border-radius: 5px;
-  object-fit: contain;
-}
-.frames {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-.frames figure:last-child {
-  grid-column: 1/-1;
-}
-.frames button {
-  width: 100%;
-  display: block;
-  cursor: zoom-in;
-}
-.frames button:hover img {
-  filter: brightness(1.09);
-}
-.frames figcaption {
-  color: var(--ink);
-}
-.reverse {
-  grid-template-columns: 1.8fr 1fr;
-}
-.reverse .frames {
-  grid-column: 1;
-  grid-row: 1;
 }
 body:has(.screen[open]) {
   overflow: hidden;
@@ -533,13 +411,8 @@ body:has(.screen[open]) {
   padding: 18px 5% 6%;
   --accent: #70ffd5;
 }
+
 @media (max-width: 960px) {
-  .editorial {
-    grid-template-columns: 1fr;
-  }
-  .reverse .frames {
-    grid-row: auto;
-  }
   .switch {
     gap: clamp(15px, 4vw, 24px);
   }
@@ -566,26 +439,8 @@ body:has(.screen[open]) {
   .takes .theme:after {
     display: none;
   }
-  .frames {
-    gap: 18px 10px;
-  }
-  .frames figcaption {
-    flex-direction: column;
-    align-items: start;
-    gap: 0;
-    font-size: 13px;
-  }
-  .frames time {
-    margin: 0;
-  }
   .switch button {
     font-size: clamp(14px, 4.2vw, 16px);
-  }
-  .editorial h2 {
-    font-size: clamp(21px, 5vw, 28px);
-  }
-  .editorial p {
-    margin-top: 12px;
   }
 }
 @media (max-width: 380px) {
@@ -593,15 +448,67 @@ body:has(.screen[open]) {
     display: none;
   }
 }
+/* Full-screen viewer shared by Creative Process and Digital World. */
+.screen.story-viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #040c0b;
+  color: #f1f7f5;
+  border: 0;
+  padding: 0;
+  margin: auto;
+  border-radius: 0;
+}
+.screen.story-viewer[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+}
+.screen.story-viewer img {
+  max-height: calc(100dvh - 118px);
+  cursor: zoom-out;
+}
+.screen.story-viewer .story-controls {
+  display: flex;
+  gap: clamp(20px, 5vw, 72px);
+  font-size: 15px;
+  padding: 0;
+}
+.story-controls button {
+  min-height: 44px;
+  min-width: 46px;
+}
+.story-controls button:hover {
+  color: #73edd4;
+}
+@media (max-width: 590px) {
+  .screen.story-viewer[open] {
+    padding: 10px 0;
+    gap: 16px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .screen.story-viewer[open] {
+    padding: 4px 16px;
+    gap: 0;
+  }
+  .screen.story-viewer img {
+    max-height: calc(100dvh - 56px);
+  }
+}
+.opening {
+  height: 100dvh;
+}
 @media (max-height: 550px) and (orientation: landscape) {
   .opening {
     min-height: 320px;
   }
-  .opening .titles {
-    bottom: auto;
-    top: 48%;
-    transform: translateY(-50%);
-  }
+
   .opening h1,
   .opening:lang(en) h1 {
     font-size: min(8.6dvh, 6.2vw);
@@ -612,7 +519,6 @@ body:has(.screen[open]) {
   .opening .takes {
     bottom: max(10px, env(safe-area-inset-bottom));
   }
-  .opening .takes a,
   .opening .takes .theme {
     position: relative;
     inset: auto;
@@ -623,23 +529,12 @@ body:has(.screen[open]) {
     display: none;
   }
   .opening .takes {
-    gap: clamp(12px, 4vw, 48px);
+    gap: 0;
     justify-content: space-between;
   }
   .opening .takes .film-tab {
-    min-height: 44px;
+    min-height: 40px;
     font-size: 14px;
-  }
-}
-@media (max-height: 550px) and (orientation: landscape) and (max-width: 520px) {
-  .opening .takes {
-    gap: 0;
-  }
-  .opening .takes .film-tab b {
-    display: none;
-  }
-  .opening .takes .film-tab {
-    font-size: 13px;
   }
 }
 @media (max-width: 700px) and (orientation: portrait) {

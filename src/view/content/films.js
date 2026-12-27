@@ -2,8 +2,9 @@
 export const films = (t) => [
   {
     id: "memory",
-    name: t("情感篇", "Memory"),
+    name: t("情感", "Memory"),
     time: "02:38",
+    storyFrames: ["smile", "sharedSmile"],
     title: t("这一眼，|从未褪色。", "A glance|that never fades."),
     frames: ["snow", "paper", "print"],
     focus: "--x:69%;--y:18%;--small:60.5%",
@@ -65,8 +66,9 @@ export const films = (t) => [
   },
   {
     id: "cosmos",
-    name: t("科幻篇", "Sci-Fi"),
+    name: t("科幻", "Sci-Fi"),
     time: "01:10",
+    storyFrames: ["window", "valleyFlight"],
     title: t("烟花散了，|梦还在飞。", "The sparks fade.|The dream flies on."),
     frames: ["helmet", "rim", "tower"],
     focus: "--x:94%;--y:35%;--small:71%",
@@ -128,8 +130,9 @@ export const films = (t) => [
   },
   {
     id: "idol",
-    name: t("虚拟偶像篇", "Virtual Idols"),
+    name: t("虚拟偶像", "Virtual Idols"),
     time: "01:22",
+    storyFrames: ["mirror", "rehearsal"],
     title: t("下一拍，|我们一起。", "The next beat.|Together."),
     frames: ["pop", "glow", "spot"],
     focus: "--x:66%;--y:20%;--small:60.5%",
@@ -188,29 +191,38 @@ export const films = (t) => [
   },
 ];
 
+export const marketCopy = (t) => ({
+  memory: [
+    t("留住这一眼，|从哪儿开始？", "What does it take|to keep a glance?"),
+    t(
+      "选一个能画出神情的模型，在应用里对照画像和照片，再用分镜技能安排她抬眼的时刻。",
+      "Choose a model for her expression, compare the portrait and photo in an app, and use a storyboarding skill to time her glance.",
+    ),
+  ],
+  cosmos: [
+    t("从一朵烟花，|到一座浮岛。", "From a firework|to a floating island."),
+    t(
+      "用模型探索浮岛的光影，在应用里拼接江岸与星空，再用分镜技能推敲转场。",
+      "Explore the island’s light with a model, bring river and sky together in an app, and plan the transition with a storyboarding skill.",
+    ),
+  ],
+  idol: [
+    t("六个人，|同一个节拍。", "Six performers.|One beat."),
+    t(
+      "用模型试舞台造型，在应用里对齐排练与演出，再用剪辑技能打磨副歌的第一拍。",
+      "Try stage looks with a model, align rehearsal and performance in an app, and refine the first beat with an editing skill.",
+    ),
+  ],
+});
+
+export const systemCopy = (t) => ({
+  memory: ["desk", t("回到创作者的桌前。", "Back at the creator’s desk.")],
+  cosmos: ["ark", t("从江岸到星门，|一起看这次转场。", "Review the cut|from river to stargate.")],
+  idol: ["dance", t("哪一拍登台，|一起看两版。", "Two cuts.|One entrance.")],
+});
+
 export const markets = (t) => [
-  [
-    "models",
-    t("模型市场", "Model market"),
-    t("为文字、画面和视频选模型。", "Find models for images, video or text."),
-    t("查看模型", "View models"),
-    "island",
-    t("《科幻篇》环形星门与浮岛", "A ring gate above floating islands in Sci-Fi"),
-  ],
-  [
-    "apps",
-    t("应用市场", "App market"),
-    t("了解制作工具和运行要求。", "Explore production tools and their requirements."),
-    t("查看应用", "View apps"),
-    "finder",
-    t("《情感篇》相机取景器里的身影", "A figure in the camera viewfinder in Memory"),
-  ],
-  [
-    "skills",
-    t("技能市场", "Skill market"),
-    t("为具体的创作任务找技能。", "See which skills can help at each step."),
-    t("查看技能", "View skills"),
-    "dance",
-    t("《虚拟偶像篇》六人齐舞", "Six performers dancing in Virtual Idols"),
-  ],
+  ["models", t("模型市场", "Models"), "/api/models"],
+  ["apps", t("应用市场", "Apps"), "/market"],
+  ["skills", t("技能市场", "Skills"), "/skills"],
 ];
