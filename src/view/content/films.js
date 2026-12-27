@@ -184,7 +184,7 @@ export const films = (t) => [
       "White costumes give way to six colors. Bubbles replace the spotlights. Keep each performer’s look, wardrobe and stage references together as the scene changes.",
     ),
     refs: [
-      ["dance", "00:34.5", t("白色演出服", "In white")],
+      ["dance", "00:34.7", t("白色演出服", "In white")],
       ["bubble", "00:52.65", t("透明气泡", "Bubbles")],
       ["idolCover", "00:55", t("彩色舞台", "In color")],
     ],
