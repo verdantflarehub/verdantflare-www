@@ -334,17 +334,56 @@ body:has(.screen[open]) {
 .screen .row {
   padding: 6px 15px;
   font-size: 16px;
+  gap: clamp(10px, 1.25vw, 20px);
 }
 .screen .row button {
   width: 44px;
   height: 44px;
+  flex: none;
 }
-.screen video,
-.screen img {
+.screen .hd-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+  font-size: clamp(12px, 0.94vw, 14px);
+  font-weight: 400;
+  white-space: nowrap;
+  color: #fffc;
+  text-decoration: underline;
+  text-decoration-color: #fff6;
+  text-underline-offset: 0.3em;
+}
+.screen .hd-link:is(:hover, :focus-visible) {
+  color: #70ffd5;
+  text-decoration-color: currentColor;
+}
+.screen video {
   width: 100%;
   max-height: calc(94svh - 60px);
   display: block;
   object-fit: contain;
+}
+@media (max-width: 480px) {
+  .screen .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 0;
+    padding-top: 12px;
+  }
+  .screen .row button {
+    grid-row: 1/3;
+    grid-column: 2;
+    align-self: start;
+  }
+  .screen .hd-link {
+    margin: 0;
+    justify-self: start;
+    min-height: 36px;
+  }
+  .screen video {
+    max-height: calc(94svh - 88px);
+  }
 }
 .screen p {
   color: white;
@@ -389,59 +428,6 @@ body:has(.screen[open]) {
 @media (max-width: 380px) {
   .takes:lang(en) b {
     display: none;
-  }
-}
-/* Full-screen viewer shared by Creative Process and Digital World. */
-.screen.story-viewer {
-  width: 100vw;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  background: #040c0b;
-  color: #f1f7f5;
-  border: 0;
-  padding: 0;
-  margin: auto;
-  border-radius: 0;
-}
-.screen.story-viewer[open] {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 16px;
-}
-.screen.story-viewer img {
-  max-height: calc(100dvh - 118px);
-  cursor: zoom-out;
-}
-.screen.story-viewer .story-controls {
-  display: flex;
-  gap: clamp(20px, 5vw, 72px);
-  font-size: 15px;
-  padding: 0;
-}
-.story-controls button {
-  min-height: 44px;
-  min-width: 46px;
-}
-.story-controls button:hover {
-  color: #73edd4;
-}
-@media (max-width: 590px) {
-  .screen.story-viewer[open] {
-    padding: 10px 0;
-    gap: 16px;
-  }
-}
-@media (max-height: 520px) and (orientation: landscape) {
-  .screen.story-viewer[open] {
-    padding: 4px 16px;
-    gap: 0;
-  }
-  .screen.story-viewer img {
-    max-height: calc(100dvh - 56px);
   }
 }
 .opening {

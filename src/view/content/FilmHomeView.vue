@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { hubHref } from "../../config/external";
 import { screenings } from "../../config/screenings";
 import { filmHref } from "./filmNavigation";
@@ -8,7 +8,7 @@ import Icon from "../Icon.vue";
 import FilmFrames from "./FilmFrames.vue";
 import FilmViewer from "./FilmViewer.vue";
 import { films, markets, systemCopy, marketCopy } from "./films";
-import { still } from "./artwork";
+import { still, thumbnail } from "./artwork";
 import marketArt from "../../assets/films/marketArt.png";
 
 const props = defineProps({ locale: { type: String, default: "zh" }, section: String, selected: String });
@@ -40,7 +40,7 @@ const content = computed(() => {
       return { title: f.world, lead: f.note, image: f.refs[2][0] };
     case "system": {
       const { shot, title, lead } = systemCopy(t)[f.id];
-      return { image: shot[0], shot, title, lead };
+      return { image: shot[0], title, lead };
     }
     case "markets": {
       const [title, lead] = marketCopy(t)[f.id];
@@ -49,13 +49,45 @@ const content = computed(() => {
   }
 });
 
-function navigateFilms(event, i) {
-  const count = list.value.length;
+function navigateStrip(event) {
+  if (event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
+  const buttons = [...event.currentTarget.querySelectorAll("button:enabled")];
+  const i = buttons.indexOf(event.target);
+  const count = buttons.length;
+  if (i < 0) return;
   const index = { ArrowLeft: (i + count - 1) % count, ArrowRight: (i + 1) % count, Home: 0, End: count - 1 }[event.key];
   if (index === undefined) return;
   event.preventDefault();
-  event.currentTarget.parentElement.querySelectorAll(".film-tab")[index].focus({ preventScroll: true });
-  emit("select", list.value[index].id);
+  const target = buttons[index];
+  target.focus({ preventScroll: true });
+  if (target !== event.target) target.click();
+}
+
+const picked = ref("");
+const failedShots = ref(new Set());
+const currentFrame = computed(() => picked.value || content.value.image);
+let pending;
+watch([() => props.selected, () => props.section], () => {
+  pending = null;
+  picked.value = "";
+  failedShots.value.clear();
+});
+
+async function chooseStill(id) {
+  const original = content.value.image;
+  const next = currentFrame.value === id ? original : id;
+  // A slow decode must not replace a newer choice or the next chapter.
+  pending = null;
+  if (currentFrame.value === next) return;
+  const image = new Image();
+  pending = image;
+  image.src = still(next);
+  try {
+    await image.decode();
+    if (pending === image) picked.value = next === original ? "" : next;
+  } catch {
+    if (pending === image) failedShots.value.add(next);
+  }
 }
 
 function watchFilm(opener) {
@@ -65,22 +97,11 @@ function watchFilm(opener) {
       title: f.name + " · " + f.time,
       image: still(f.id + "Cover"),
       url: screenings[f.id],
+      hdContact: hdContact.value,
       storyHref: filmHref("how", f.id),
     },
     opener,
   );
-}
-
-function enlarge(opener) {
-  const f = film.value;
-  if (props.section === "system") {
-    const [frame, time, caption] = content.value.shot;
-    viewer.value.open({ title: [f.name, caption, time].join(" · "), image: still(frame) }, opener);
-    return;
-  }
-  const shots = reading.value ? f.shots : f.refs;
-  const gallery = shots.map(([id, time, caption]) => ({ title: caption + " · " + time, image: still(id) }));
-  viewer.value.open({ gallery, index: reading.value ? 0 : shots.length - 1 }, opener);
 }
 </script>
 
@@ -110,7 +131,7 @@ function enlarge(opener) {
             <span>{{ label }}<Icon name="next" /></span>
           </a>
         </div>
-        <FilmFrames v-else :film="film" :image="content.image" />
+        <FilmFrames v-else :film="film" :image="content.image" :picked="picked" />
 
         <div :id="reading ? 'story-body' : undefined" class="chapter-copy">
           <h1 aria-live="polite">
@@ -147,7 +168,7 @@ function enlarge(opener) {
           </div>
         </div>
         <div class="takes">
-          <div class="film-tabs" role="group" :aria-label="t('选择展映作品', 'Choose a film')">
+          <div class="film-tabs" role="group" @keydown="navigateStrip" :aria-label="t('选择展映作品', 'Choose a film')">
             <button
               v-for="(f, i) in list"
               :key="f.id"
@@ -155,30 +176,34 @@ function enlarge(opener) {
               class="film-tab"
               :aria-pressed="selected === f.id"
               @click="emit('select', f.id)"
-              @keydown="navigateFilms($event, i)"
             >
               <b>0{{ i + 1 }}</b
               ><span class="film-name">{{ f.name }}</span>
             </button>
           </div>
-          <div class="stage-tools">
-            <a v-if="section === 'showcase'" class="hd-link" :href="hdContact" title="hello@verdantflarehub.com">
-              {{ t("联系 VF 获取高清版本", "Contact VF for HD") }}
-            </a>
-            <a v-if="reading" :href="filmHref('how', selected)" @click="emit('navigate', 'how', $event)"
-              ><Icon name="back" />{{ t("返回创作方式", "Back to process") }}</a
+          <div v-if="pageId === 'how'" class="stage-tools">
+            <div
+              class="filmstrip"
+              role="group"
+              :aria-label="t('查看剧照，点选切换背景', 'Film stills, select to change the background')"
+              @keydown="navigateStrip"
             >
-            <button
-              v-if="reading || section === 'assets' || section === 'system'"
-              type="button"
-              aria-haspopup="dialog"
-              @click="enlarge($event.currentTarget)"
-            >
-              {{ reading ? t("查看剧照", "Film stills") : t("查看原图", "View original") }}<Icon name="expand" />
-            </button>
-            <a v-if="section === 'system'" href="/solutions/enterprise"
-              >{{ t("了解团队部署", "Team deployment") }}<Icon name="arrow"
-            /></a>
+              <button
+                v-for="[id, at, caption] in film.shots"
+                :key="id"
+                type="button"
+                :disabled="failedShots.has(id)"
+                :aria-pressed="currentFrame === id"
+                :title="caption + ' · ' + at"
+                :aria-label="caption + ' · ' + at"
+                @click="chooseStill(id)"
+              >
+                <img :src="thumbnail(id)" alt="" @error="failedShots.add(id)" />
+              </button>
+            </div>
+          </div>
+          <div v-else-if="section === 'system'" class="stage-tools">
+            <a href="/solutions/enterprise">{{ t("了解团队部署", "Team deployment") }}<Icon name="arrow" /></a>
           </div>
         </div>
       </section>

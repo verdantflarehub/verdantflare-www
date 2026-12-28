@@ -1,7 +1,7 @@
 <script setup>
 import { still } from "./artwork";
 
-defineProps({ film: Object, image: String });
+defineProps({ film: Object, image: String, picked: String });
 </script>
 
 <template>
@@ -22,6 +22,14 @@ defineProps({ film: Object, image: String });
   </template>
 
   <div v-else class="scene" aria-hidden="true">
-    <img :key="image" :src="still(image)" fetchpriority="high" alt="" />
+    <Transition name="still">
+      <img
+        :key="picked || image"
+        :data-still="picked || undefined"
+        :src="still(picked || image)"
+        fetchpriority="high"
+        alt=""
+      />
+    </Transition>
   </div>
 </template>

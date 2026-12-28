@@ -69,16 +69,39 @@ test("each film has a matching cover, opening, story and world in both languages
     assert.equal(new Set(f.storyFrames).size, 2);
     assert.equal(f.name.endsWith("篇"), false);
     for (const rows of ["shots", "refs"]) {
-      assert.equal(f[rows].length, 3);
+      assert.equal(f[rows].length, rows === "shots" ? 6 : 3);
       assert.deepEqual(
         f[rows].map((r) => r[0]),
         en[i][rows].map((r) => r[0]),
       );
     }
     for (const id of [...f.storyFrames, ...f.frames, f.id + "Cover", ...[...f.shots, ...f.refs].map((s) => s[0])]) {
-      assert.ok(existsSync(new URL("../src/assets/films/" + id + ".jpg", import.meta.url)), id);
+      assert.ok(
+        ["jpg", "webp"].some((ext) => existsSync(new URL(`../src/assets/films/${id}.${ext}`, import.meta.url))),
+        id,
+      );
     }
   }
+});
+
+test("each story pairs six stills with lightweight previews in the approved sequence", () => {
+  const sequences = {
+    memory: ["pencil", "paper", "lamplight", "ginkgo", "print", "smile"],
+    cosmos: ["boy", "lift", "spark", "engine", "visor", "window"],
+    idol: ["formation", "mirror", "spotlights", "pop", "turn", "stage"],
+    wuxia: ["bandage", "wuxiaDuel", "wuxiaStrike", "discs", "wuxiaImpact", "settle"],
+  };
+  for (const { id, shots } of films((zh) => zh)) {
+    assert.deepEqual(
+      shots.map(([frame]) => frame),
+      sequences[id],
+    );
+    for (const [frame, time, caption] of shots) {
+      assert.ok(time && caption);
+      assert.ok(existsSync(new URL(`../src/assets/films/thumbs/${frame}.webp`, import.meta.url)), frame);
+    }
+  }
+  assert.deepEqual(systemCopy((zh) => zh).wuxia.shot.slice(0, 2), ["wuxiaPalm", "00:26.57"]);
 });
 
 test("film titles preserve their two lines and omit punctuation in both languages", () => {
