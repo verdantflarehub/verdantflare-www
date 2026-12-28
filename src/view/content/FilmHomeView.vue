@@ -124,15 +124,16 @@ function enlarge(opener) {
             <template v-for="(line, i) in content.lead.split('|')" :key="i"><br v-if="i" />{{ line }}</template>
           </p>
           <div class="chapter-actions">
-            <component
-              :is="next ? 'a' : 'button'"
-              :href="next ? filmHref(next, selected) : undefined"
-              @click="turn(1, $event)"
-            >
+            <a v-if="next" :href="filmHref(next, selected)" @click="turn(1, $event)">
               <span class="cue-link"
                 ><i><Icon name="down" /></i>{{ t("继续阅读", "Read on") }}</span
               >
-            </component>
+            </a>
+            <a v-else href="/contact">
+              <span class="cue-link"
+                ><i><Icon name="arrow" /></i>{{ t("联系青焰团队", "Contact our team") }}</span
+              >
+            </a>
             <button
               v-if="section === 'showcase' && screenings[selected]"
               class="play"
@@ -179,9 +180,6 @@ function enlarge(opener) {
             </button>
             <a v-if="section === 'system'" href="/solutions/enterprise"
               >{{ t("了解团队部署", "Team deployment") }}<Icon name="arrow"
-            /></a>
-            <a v-if="section === 'markets'" href="/contact"
-              >{{ t("联系青焰团队", "Contact our team") }}<Icon name="arrow"
             /></a>
           </div>
         </div>

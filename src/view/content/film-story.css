@@ -569,6 +569,11 @@ header .drawer a[aria-current] {
 }
 
 @media (min-width: 961px) and (min-aspect-ratio: 4/5) {
+  #how.film-reading[data-film="idol"]:lang(zh) h1 {
+    /* Keep each nine-character line within the 780px reading column. */
+    font-size: min(3.63vw, 7.2vh, 84px);
+    white-space: nowrap;
+  }
   #how.film-reading[data-film="idol"] .scene img {
     left: 32%;
     width: 83%;
