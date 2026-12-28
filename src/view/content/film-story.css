@@ -404,7 +404,7 @@ header .drawer a[aria-current] {
 }
 @media (max-height: 590px) and (orientation: landscape) {
   .chapter-cover {
-    min-height: 355px;
+    min-height: 320px;
   }
   .chapter-cover .chapter-copy {
     width: 51%;
@@ -490,6 +490,24 @@ header .drawer a[aria-current] {
   }
   #home .takes .theme {
     position: static;
+  }
+}
+@media (min-width: 701px) and (max-width: 960px) and (min-aspect-ratio: 4/5), (max-width: 700px) and (orientation: landscape) {
+  :is(#system, .film-reading):lang(en) .takes {
+    gap: 2vw;
+    font-size: 13px;
+  }
+  :is(#system, .film-reading):lang(en) .takes .theme:after {
+    display: none;
+  }
+  :is(#system, .film-reading):lang(en) .stage-tools {
+    font-size: 12px;
+    gap: 14px;
+  }
+}
+@media (max-width: 650px) and (orientation: landscape) {
+  :is(#system, .film-reading):lang(en) .film-tabs b {
+    display: none;
   }
 }
 /* Continue each film with a later frame, keeping the cover typography. */
@@ -618,11 +636,25 @@ header .drawer a[aria-current] {
     height: 560px;
   }
   #how.film-reading .chapter-copy {
-    max-height: calc(100dvh - 145px);
+    max-height: calc(100dvh - 132px);
     top: 51%;
     bottom: auto;
     width: 51%;
     transform: translateY(-48%);
+  }
+  #how.film-reading .chapter-copy h1 {
+    font-size: min(3.55vw, 6.2vh);
+  }
+  #how.film-reading .story-copy {
+    margin-top: 8px;
+  }
+  #how.film-reading .story-copy p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 0;
+  }
+  #how.film-reading .story-copy p + p {
+    margin-top: 0.6em;
   }
 }
 body:has(.drawer:not([hidden])) {

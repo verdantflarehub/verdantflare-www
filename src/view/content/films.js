@@ -15,35 +15,32 @@ export const films = (t) => [
       "雪夜里她独自撑伞，画纸和相片上是她的眉眼。",
       "Her eyes on paper, on film and under an umbrella in the snow.",
     ),
-    story: t("这一眼，从未褪色。", "A glance that never fades."),
+    story: t("晚半秒，才像重逢。", "Half a second later,|it feels like a reunion."),
     intro: t(
-      "画纸上的她，暗房里的她，和此刻站在伞下的她。",
-      "The woman in the portrait, in the darkroom, and here beneath the umbrella.",
+      "画纸上的她，暗房里渐渐显影的她。雪落在伞沿，这一次，她也抬眼望向了他。",
+      "He drew her on paper, then watched her appear in the darkroom. As snow settles on the umbrella, she looks up at him, too.",
     ),
     prose: [
+      t("画过千百张脸，|只想再见到她。", "A thousand faces.|Only one is hers."),
       t(
-        "画一双眼睛，和画出她看你的样子，是两件事。",
-        "Drawing her eyes is one thing. Capturing the way she looks at you is another.",
+        "在青焰 Studio，一张旧照片，就可以成为一个角色的起点。从铅笔勾勒的肖像，到雪夜里细微的神情，让每一次创作，都有同一个她作为参考。",
+        "In VerdantFlare Studio, an old photo can be your first character reference. Use it for a pencil portrait, then for the faintest change in her expression on a snowy night.",
       ),
       t(
-        "在青焰 Studio 里新建一部短片。先写下想留住的那一瞬：雪落在伞沿，她抬起眼，认出了眼前的人。",
-        "Start a short film in VerdantFlare Studio. Write down the moment you want to keep: snow falls on the rim of an umbrella. She looks up and recognizes him.",
+        "告诉青焰，你想拍一场久别重逢。",
+        "Tell VerdantFlare you want to film two people meeting again after years apart.",
       ),
       t(
-        "选一张老照片，作为她的人物参考。用青焰试出一幅画像，再试一张暗房里的相片。把它们并排放好，遮住发型和衣领。只凭眼神，还认得出她吗？",
-        "Use an old photograph as a character reference. Try a drawing and a darkroom print in VerdantFlare. Put them side by side and cover her hair and collar. Do you still recognize her by her eyes alone?",
+        "AI 导演从故事出发，安排人物、场景和分镜。你可以先看看她在画纸上的模样，再决定雪夜里的光线和镜头距离。",
+        "The AI director works out the characters, settings and storyboard. See her on paper first. Then decide how the light should fall that night and how close the camera should be.",
       ),
       t(
-        "把画像、显影和雪夜排进分镜，先试拍最后一镜。一条是她笑着抬起眼。另一条，她先抬眼，停了片刻，才慢慢笑起来。",
-        "Storyboard the portrait, the developing print and the snowy night. Try the last shot first. In one take, she looks up smiling. In another, she looks up, pauses, then slowly smiles.",
+        "到了重逢的那一刻，试两种表演。一种是她抬眼便笑了。另一种，是她先认出了眼前的人，停了一下，才慢慢笑起来。",
+        "Try two takes. In one, she smiles as she looks up. In the other, she recognizes him, pauses, then slowly begins to smile.",
       ),
       t(
-        "把喜欢的那一条接在相纸显出眉眼的瞬间。连起来看，给那个笑容留够时间，再锁定剪辑，交付成片。",
-        "Cut from the instant her eyes appear on the print to the take you prefer. Watch them together. Give the smile time to unfold, then lock the edit and deliver the film.",
-      ),
-      t(
-        "把老照片和选中的镜头一起留在项目里。下次再拍她，就从这一眼开始。",
-        "Keep the old photograph and the chosen take in the project. Next time you film her, start with that glance.",
+        "把两条镜头放回故事里，选择真正打动你的那一条。青焰帮你完成创作，而那半秒钟，由你决定。",
+        "Watch both in the cut and choose the one that moves you. VerdantFlare helps you make the film. That half second is yours to decide.",
       ),
     ],
     shots: [
@@ -55,10 +52,10 @@ export const films = (t) => [
         t("雪夜的伞下，两个人相视而笑", "Two people smiling at each other under an umbrella in the snow"),
       ],
     ],
-    world: t("一张照片，串起三场戏。", "One photograph, three scenes."),
+    world: t("故事结束了，|她还在。", "The story ends.|She stays."),
     note: t(
-      "从取景器到暗房，再到一整面照片墙。下次还要拍她，团队可以顺着角色和场景，找到当时选用的参考与版本。",
-      "From viewfinder to darkroom to a wall of photographs. Keep the chosen reference and version linked to the character and scene for the next shot.",
+      "把选定的人物形象、服装、场景与镜头，收藏进青焰的数字世界。多年以后，当你想为她续写一个故事，依然可以找到当初的模样。",
+      "Keep the character, wardrobe, sets and shots you chose in your Digital World. Years later, when you write her next story, you can find her just as she was.",
     ),
     refs: [
       ["finder", "01:12", t("取景器", "Viewfinder")],
@@ -79,35 +76,32 @@ export const films = (t) => [
       "孩子透过头盔望见浮岛，远处是星球的边缘和发射塔。",
       "A child looks out at floating islands, a planetary horizon and a launch tower.",
     ),
-    story: t("一朵烟花，能飞多远？", "How far can a firework fly?"),
+    story: t("先拍好一束光，|再造一座宇宙。", "Film a spark.|Build a universe."),
     intro: t(
-      "江边的孩子许了个愿。他想到宇宙去看看。",
-      "A boy makes a wish by the river. He wants to see the universe.",
+      "江边的孩子，对着一朵烟花许了个愿。他想去宇宙看看。再一次抬头，舷窗外，群山正漂浮在云海之上。",
+      "By the river, a boy wishes on a firework. He wants to see the universe. When he looks up again, mountains float above the clouds outside his porthole.",
     ),
     prose: [
+      t("给青焰一句话，|给想象一个宇宙。", "One sentence.|A whole universe."),
       t(
-        "第一次抬头，他看见了烟花。第二次呢？",
-        "The first time he looks up, he sees fireworks. What about the second?",
+        "「让一朵烟花，带着孩子飞向宇宙。」在青焰 Studio，AI 导演从这句话出发，构思故事、设计分镜，组织角色、场景与镜头，让想象逐渐有了电影的模样。",
+        "“Let a firework carry a child into space.” In VerdantFlare Studio, the AI director turns that line into a story and a storyboard, planning the characters, settings and shots.",
       ),
       t(
-        "在青焰 Studio 里，用孩子的愿望开始一部短片。让青焰把它写成分镜，先挑出两个画面，放在故事板的两头。",
-        "Start a short film in VerdantFlare Studio with the boy’s wish. Ask VerdantFlare for a storyboard and choose two frames to anchor either end.",
+        "一部科幻电影，可以从两个镜头开始。第一个镜头，烟花在江面上空绽放。第二个镜头，飞船的引擎被点亮。",
+        "A science fiction film can begin with two shots. In the first, a firework blooms above the river. In the second, the ship’s engines ignite.",
       ),
       t(
-        "第一镜，他在江边仰望夜空。最后一镜，他在飞船里抬起头，舷窗外，一座岛正从云海里浮起来。",
-        "In the opening shot he looks up from the riverbank. In the last, he raises his eyes aboard a spaceship. Beyond the window, an island rises from the clouds.",
+        "青焰围绕你的创意，组织分镜、摄影、光影与剪辑工作，先试出这两个画面之间的可能。",
+        "VerdantFlare brings storyboarding, camera work, lighting and editing together to explore how those shots might connect.",
       ),
       t(
-        "中间还缺一段路。对照江岸夜色和飞船引擎的参考图，挑一束青光。让它先在烟花里绽开，再在引擎里亮起，带飞船穿过星门。",
-        "What connects them? Look at references for the river at night and the engines of the ship. Pick a shade of turquoise. Let it bloom in the fireworks, flare in the engines and carry the ship through a stargate.",
+        "让烟花的青色延续到引擎，让孩子仰望的视线穿过星门。",
+        "Carry the turquoise glow of the firework into the engines. Follow the boy’s gaze through the stargate.",
       ),
       t(
-        "先试拍烟花和点火这两镜。在 Studio 里把它们接起来，前后挪几帧，直到那束光像是从江面一路飞进了太空。再补齐其他镜头，从头看一遍。",
-        "Try just the firework and the ignition. Cut them together in Studio. Shift the cut a few frames until the same light seems to travel from the river into space. Fill in the other shots and watch from the start.",
-      ),
-      t(
-        "如果第二次抬头已经回答了第一次，就可以定剪交片。把这版分镜和采用的镜头留在项目里，下一场戏，从窗外那座岛开始。",
-        "When the second look answers the first, lock the cut and deliver. Keep this storyboard and your chosen shots in the project. The next scene begins on that island.",
+        "在 Studio 里回看、调整，直到这次转场真正成立，再继续拍摄后面的旅程。你负责想象远方，青焰陪你一步步抵达。",
+        "Review and adjust the cut in Studio until it feels right, then shoot the rest of the journey. You imagine the destination. VerdantFlare helps you get there, shot by shot.",
       ),
     ],
     shots: [
@@ -119,10 +113,10 @@ export const films = (t) => [
         t("飞船舷窗外浮着一座岛，孩子抬眼望向窗外", "The boy gazes at a floating island through the ship’s window"),
       ],
     ],
-    world: t("从江岸到浮岛，沿着光走。", "Follow the light beyond Earth."),
+    world: t("创造一个世界，|不只为一部电影。", "One world.|More than one film."),
     note: t(
-      "江岸有万家灯火，飞船穿过一座巨大的环，群山浮在空中。把三处场景的光线、尺度和飞船造型留作参考，下一镜就知道这艘船要驶向哪里。",
-      "City lights line the river. A ship slips through a vast ring toward mountains in the sky. Keep the lighting, scale and ship design together for the next leg of the journey.",
+      "飞船的轮廓、星门的尺度、浮岛上的晨光，都可以成为数字世界的一部分。当下一段故事开始，你已经拥有了一座可以继续探索的宇宙。",
+      "Keep the silhouette of the ship, the scale of the stargate and the morning light on the island in your Digital World. Your next story already has a universe to explore.",
     ),
     refs: [
       ["river", "00:15.5", t("江岸", "The river")],
@@ -143,32 +137,32 @@ export const films = (t) => [
       "红发成员戴着金色星形发饰，在青绿色舞台灯光中转头。",
       "A red-haired performer with a golden star hairpin turns under teal stage lights.",
     ),
-    story: t("下一拍，我们一起。", "The next beat. Together."),
-    intro: t("她停下了。镜子里，队友们还在等她。", "She stops. In the mirror, her friends are still waiting for her."),
+    story: t("快一拍，看见舞台。|慢一拍，看见彼此。", "One beat, the stage.|One more, each other."),
+    intro: t(
+      "音乐没有停，她却停了下来。抬头望向镜子，身后的五个人，都在等她。",
+      "The music plays on, but she stops. When she looks up at the mirror, all five of them are waiting for her.",
+    ),
     prose: [
+      t("一支 MV，|可以有无数次排练。", "One music video.|Endless rehearsals."),
       t(
-        "鼓点响了。要不要再等一拍，才让她们登台？",
-        "The beat drops. Should we wait one more beat before they take the stage?",
+        "在青焰 Studio，从一段音乐开始。为每位成员设计形象，围绕旋律编排镜头，用不同的表演和剪辑版本，寻找属于她们的舞台。",
+        "Start with a track in VerdantFlare Studio. Design each performer’s look, plan shots around the melody, and try different takes and cuts until the stage feels like theirs.",
       ),
       t(
-        "在青焰 Studio 里，用一段获授权的音乐开始这支 MV。听到副歌时，记下你想让六个人一起迈出第一步的地方。",
-        "Start a music video in VerdantFlare Studio with a track you have permission to use. Listen for the chorus. Mark the moment you want all six to step forward together.",
+        "同一段副歌，同一组镜头，试着剪出两个版本。",
+        "Take the same chorus and the same footage. Try two cuts.",
       ),
       t(
-        "把队员的造型和排练动作作为参考，顺着音乐排分镜。主歌里，她跳了一遍又一遍，终于停下来。她抬头看镜子，身后的五个人还在。",
-        "Use their looks and rehearsal moves as references. Storyboard to the music. In the verse, she repeats a move until she finally stops. She looks in the mirror. The other five are still there.",
+        "第一版，鼓点响起，六个人同时登台。第二版，让镜头在练习室里多停留一拍。她终于从镜子里，看见了身后的队友。",
+        "In the first, all six step onstage as the beat drops. In the second, stay in the rehearsal room one beat longer. In the mirror, she finally sees her friends behind her.",
       ),
       t(
-        "先试拍镜前的近景和舞台的全景。选一条能看清她眼神的近景，再挑一条六个人起步完整的全景。",
-        "Try a close-up at the mirror and a wide shot on stage. Choose one take where you can read her expression and another that captures all six taking their first step.",
+        "在青焰 Studio，保留两版剪辑，带着音乐反复回看。调整一个切点，替换一段表演，已经满意的部分依然可以沿用。",
+        "Keep both cuts in VerdantFlare Studio and watch them back with the music. Move a cut or swap a take without losing the parts you love.",
       ),
       t(
-        "同一段音乐，在 Studio 里剪两版。第一版，鼓点一响，切到舞台。第二版，鼓点响了，镜头还留在镜子前。多出来的这一拍，刚好够她看一眼队友。",
-        "Make two cuts in Studio with the same track. In the first, cut to the stage on the beat. In the second, stay at the mirror. One extra beat gives her time to glance at her friends.",
-      ),
-      t(
-        "带着音乐回看两版，选好登台的那一刻，核对音画后定剪交片。音源和两版剪辑都留在项目里。以后剪预告，还能听见这一拍的差别。",
-        "Watch both with the music. Choose the entrance, check sync, lock the cut and deliver. Keep the track and both edits in the project. When you cut a trailer, you can still hear the difference one beat makes.",
+        "当你找到最动人的节奏，这支 MV 才真正属于她们。",
+        "When you find the rhythm that moves you, the video is truly theirs.",
       ),
     ],
     shots: [
@@ -180,10 +174,10 @@ export const films = (t) => [
       ],
       ["stage", "01:04.7", t("六位成员穿着白色演出服一起登台", "All six performers on stage in white")],
     ],
-    world: t("舞台换了，还是她们。", "New stage. Same six."),
+    world: t("舞台会变，|她们会一直成长。", "New stages.|Room to grow."),
     note: t(
-      "白色演出服换成六种颜色，灯阵变成漫天的气泡。把每个人的造型、服装和舞台版本放在一起，下一场换景，仍能认出每一位。",
-      "White costumes give way to six colors. Bubbles replace the spotlights. Keep each performer’s look, wardrobe and stage references together as the scene changes.",
+      "每一位成员，都可以拥有自己的形象、造型与表演参考。从第一支 MV 到下一场演出，让每一次创作，都为这支虚拟组合留下更多积累。",
+      "Keep a record of each performer’s look, wardrobe and moves. From the first video to the next show, every production adds to the group’s Digital World.",
     ),
     refs: [
       ["dance", "00:34.7", t("白色演出服", "In white")],
@@ -195,24 +189,24 @@ export const films = (t) => [
 
 export const marketCopy = (t) => ({
   memory: [
-    t("留住这一眼，|从哪儿开始？", "What does it take|to keep a glance?"),
+    t("为心中的她，|找到合适的表达。", "Portray her as|you remember her."),
     t(
-      "选一个能画出神情的模型，在应用里对照画像和照片，再用分镜技能安排她抬眼的时刻。",
-      "Choose a model for her expression, compare the portrait and photo in an app, and use a storyboarding skill to time her glance.",
+      "探索擅长人物表现的模型、丰富细节的创作应用，以及讲述人物故事的专业技能。从一张画像开始，走进她的世界。",
+      "Explore portrait models, apps for the finer details and skills for telling a character’s story. Start with a portrait and step into her world.",
     ),
   ],
   cosmos: [
-    t("从一朵烟花，|到一座浮岛。", "From a firework|to a floating island."),
+    t("为想象，|组建一支剧组。", "Build a crew|for your vision."),
     t(
-      "用模型探索浮岛的光影，在应用里拼接江岸与星空，再用分镜技能推敲转场。",
-      "Explore the island’s light with a model, bring river and sky together in an app, and plan the transition with a storyboarding skill.",
+      "从生成奇景的模型，到构建场景的专业应用，再到导演与分镜技能。在青焰，寻找实现下一个世界所需要的能力。",
+      "Find models for extraordinary vistas, apps for building sets, and skills for directing and storyboarding. Explore what it takes to make your next world.",
     ),
   ],
   idol: [
-    t("六个人，|同一个节拍。", "Six performers.|One beat."),
+    t("下一次登台，|会是什么模样？", "What will the next|show look like?"),
     t(
-      "用模型试舞台造型，在应用里对齐排练与演出，再用剪辑技能打磨副歌的第一拍。",
-      "Try stage looks with a model, align rehearsal and performance in an app, and refine the first beat with an editing skill.",
+      "探索新的视觉模型、音乐与视频制作应用，以及表演、舞台和剪辑技能。让每一次登台，都有新的可能。",
+      "Discover visual models, music and video apps, and skills for performance, stage design and editing. Give every show a fresh possibility.",
     ),
   ],
 });
@@ -220,15 +214,27 @@ export const marketCopy = (t) => ({
 export const systemCopy = (t) => ({
   memory: {
     shot: ["desk", "01:52", t("创作者的工作台", "At the editing desk")],
-    title: t("回到创作者的桌前。", "Back at the creator’s desk."),
+    title: t("有些记忆，|值得拥有自己的暗房。", "Your memories.|Your darkroom."),
+    lead: t(
+      "青焰可以部署在你自己的工作站上。珍贵的照片、创作素材与项目工程，由你和团队保管。需要借助云端的能力时，也由你决定哪些内容可以分享。",
+      "Run VerdantFlare on your own Station. You and your team keep the photographs, footage and project files. When you use a cloud model, you choose what to share.",
+    ),
   },
   cosmos: {
     shot: ringShot(t),
-    title: t("从江岸到星门，|一起看这次转场。", "Review the cut|from river to stargate."),
+    title: t("想象没有边界，|创作自有选择。", "Imagine freely.|Make it your way."),
+    lead: t(
+      "在自己的工作站上制作和试剪，按需借助云端模型探索更广阔的画面。青焰将创作工具、模型与项目组织在一起，让团队根据每个镜头的需要，选择合适的制作方式。",
+      "Make a rough cut on your own Station. Call on cloud models for a wider view. VerdantFlare brings tools, models and projects together so your team can choose how to make each shot.",
+    ),
   },
   idol: {
     shot: ["idolFlare", "01:09.1", t("青焰点亮", "The flame lights up")],
-    title: t("哪一拍登台，|一起看两版。", "Two cuts.|One entrance."),
+    title: t("这一场演出，|永远可以再好一点。", "A great show.|An even better cut."),
+    lead: t(
+      "在团队自己的工作站上，重新剪辑、调整节奏、尝试新的版本。原始素材和已完成的作品依然保留。下一次制作预告片、特别版或新的演出，都可以从已有的成果继续。",
+      "Recut the show, change the pace and try new versions on your team’s Station. Keep the footage and finished cuts for the next trailer, special edition or performance.",
+    ),
   },
 });
 

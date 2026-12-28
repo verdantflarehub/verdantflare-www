@@ -28,33 +28,20 @@ const reading = computed(() => props.section === "read");
 const pageId = computed(() => ({ showcase: "home", read: "how" })[props.section] || props.section);
 const content = computed(() => {
   const f = film.value;
-  const zh = props.locale === "zh";
   switch (props.section) {
     case "showcase":
       return { title: f.title, lead: f.intro };
     case "how": {
       const [title, lead] = f.prose;
-      return {
-        title: zh ? title.replaceAll("，", "，|").replace(/。(?!$)/, "。|") : title,
-        lead: zh && f.id === "memory" ? lead.replace("。先", "。|先").replace("，她抬", "，|她抬") : lead,
-        image: f.storyFrames[0],
-      };
+      return { title, lead, image: f.storyFrames[0] };
     }
     case "read":
       return { title: f.story, image: f.storyFrames[1] };
     case "assets":
-      return { title: zh ? f.world.replace("，", "，|") : f.world, lead: f.note, image: f.refs[2][0] };
+      return { title: f.world, lead: f.note, image: f.refs[2][0] };
     case "system": {
-      const { shot, title } = systemCopy(t)[f.id];
-      return {
-        image: shot[0],
-        shot,
-        title,
-        lead: t(
-          "在 Studio 里和团队看片、选版本，在关联的 Station 上运行工具。使用外部模型前，先确认要发送哪些素材和费用。",
-          "Review takes and choose versions in Studio. Run tools on a connected Station. Before using an external model, check what you send and how much it costs.",
-        ),
-      };
+      const { shot, title, lead } = systemCopy(t)[f.id];
+      return { image: shot[0], shot, title, lead };
     }
     case "markets": {
       const [title, lead] = marketCopy(t)[f.id];

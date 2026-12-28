@@ -91,9 +91,12 @@ test("each theme has a system shot and market copy; three direct Hub destination
       ["/api/models", "/market", "/skills"],
     );
     assert.ok(existsSync(new URL("../src/assets/films/marketArt.png", import.meta.url)));
+    const systems = systemCopy(t);
+    assert.equal(new Set(Object.values(systems).map(({ lead }) => lead)).size, 3);
     for (const id of Object.keys(frames)) {
       assert.ok(marketCopy(t)[id].every(Boolean));
-      const { shot, title } = systemCopy(t)[id];
+      const { shot, title, lead } = systems[id];
+      assert.ok(lead.trim());
       const [frame, time, caption] = shot;
       assert.ok(title && caption && time);
       assert.ok(existsSync(new URL("../src/assets/films/" + frame + ".jpg", import.meta.url)));

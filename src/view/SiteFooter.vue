@@ -50,6 +50,7 @@ const groups = computed(() => [
             <span class="desktop">VerdantFlare</span><span class="phone">{{ t("青焰", "VF") }}</span>
           </a>
           <p>Film AI OS</p>
+          <p>{{ t("一部电影的完成，是一个数字世界的开始。", "Every finished film is the beginning of a digital world.") }}</p>
         </div>
         <div v-for="[title, links] in groups" :key="title">
           <h3>{{ title }}</h3>
