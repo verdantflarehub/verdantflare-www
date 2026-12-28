@@ -5,7 +5,6 @@ import { screenings } from "../../config/screenings";
 import { filmHref } from "./filmNavigation";
 import { useFilmPaging } from "./useFilmPaging";
 import Icon from "../Icon.vue";
-import ThemeButton from "../ThemeButton.vue";
 import FilmFrames from "./FilmFrames.vue";
 import FilmViewer from "./FilmViewer.vue";
 import { films, markets, systemCopy, marketCopy } from "./films";
@@ -148,8 +147,7 @@ function enlarge(opener) {
           </div>
         </div>
         <div class="takes">
-          <ThemeButton :locale="locale" />
-          <div class="film-tabs" role="group" :aria-label="t('切换主题', 'Choose a theme')">
+          <div class="film-tabs" role="group" :aria-label="t('选择展映作品', 'Choose a film')">
             <button
               v-for="(f, i) in list"
               :key="f.id"

@@ -2,7 +2,7 @@
 header.overlay .nav a {
   position: relative;
 }
-header.overlay .nav a[aria-current]:not([href$="#showcase"]):after {
+header.overlay .nav a[aria-current]:after {
   content: "";
   position: absolute;
   inset: auto 0 4px;
@@ -52,6 +52,19 @@ header .drawer a[aria-current] {
     left: 6%;
     min-width: 94%;
   }
+  #how[data-film="wuxia"] .scene img {
+    left: 27%;
+    min-width: 78%;
+    width: 78%;
+    height: auto;
+    max-height: 80%;
+    mask-image:
+      linear-gradient(transparent, #000 15%, #000 80%, transparent), linear-gradient(90deg, transparent, #000 26%);
+    mask-composite: intersect;
+  }
+  .chapter-cover .takes {
+    gap: clamp(22px, 3.9vw, 90px);
+  }
 }
 #how .scene:after {
   background:
@@ -74,8 +87,7 @@ header .drawer a[aria-current] {
 .chapter-copy h1 {
   font: 400 min(3.63vw, 7.2vh)/1.43 var(--serif);
   letter-spacing: 0.01em;
-  white-space: normal;
-  text-wrap: balance;
+  white-space: nowrap;
   text-shadow: none;
 }
 .chapter-copy p {
@@ -263,7 +275,11 @@ header .drawer a[aria-current] {
   font-size: min(4.3vw, 7.8vh);
   line-height: 1.16;
   letter-spacing: -0.03em;
-  text-wrap: balance;
+}
+@media (min-width: 701px) and (min-height: 591px) and (min-aspect-ratio: 4/5) {
+  #home[data-film="memory"]:lang(en) h1 {
+    font-size: min(3.96vw, 7.8vh);
+  }
 }
 .chapter-copy:lang(en) p {
   line-height: 1.65;
@@ -429,13 +445,6 @@ header .drawer a[aria-current] {
     gap: 3vw;
     bottom: 8px;
   }
-  .chapter-cover .takes .theme {
-    position: static;
-    min-width: 32px;
-  }
-  .chapter-cover .takes .theme:after {
-    display: none;
-  }
   .chapter-cover .takes .film-tabs {
     font-size: 13px;
     width: auto;
@@ -488,26 +497,40 @@ header .drawer a[aria-current] {
   #home {
     min-height: 320px;
   }
-  #home .takes .theme {
-    position: static;
+}
+@media (max-width: 700px), (max-aspect-ratio: 4/5) {
+  .chapter-cover[data-film="wuxia"] .scene img {
+    --focus: 50%;
   }
 }
-@media (min-width: 701px) and (max-width: 960px) and (min-aspect-ratio: 4/5), (max-width: 700px) and (orientation: landscape) {
-  :is(#system, .film-reading):lang(en) .takes {
+@media (max-width: 960px) and (min-aspect-ratio: 4/5) {
+  .chapter-cover .takes {
     gap: 2vw;
-    font-size: 13px;
+    font-size: 14px;
   }
-  :is(#system, .film-reading):lang(en) .takes .theme:after {
-    display: none;
-  }
-  :is(#system, .film-reading):lang(en) .stage-tools {
+  .chapter-cover .stage-tools {
     font-size: 12px;
     gap: 14px;
   }
 }
-@media (max-width: 650px) and (orientation: landscape) {
-  :is(#system, .film-reading):lang(en) .film-tabs b {
+@media (max-width: 960px), (max-aspect-ratio: 4/5) {
+  .chapter-cover:lang(en) .film-tabs b {
     display: none;
+  }
+}
+@media (max-width: 630px) and (orientation: landscape) {
+  .chapter-cover .film-tabs b {
+    display: none;
+  }
+  .chapter-cover:lang(en) .takes .film-tabs {
+    gap: 2vw;
+  }
+  .chapter-cover:lang(en) .takes .film-tab {
+    font-size: 12px;
+  }
+  .chapter-cover:lang(en) .chapter-copy p,
+  #system:lang(en) .chapter-copy p {
+    line-height: 1.32;
   }
 }
 /* Continue each film with a later frame, keeping the cover typography. */
@@ -569,10 +592,11 @@ header .drawer a[aria-current] {
 }
 
 @media (min-width: 961px) and (min-aspect-ratio: 4/5) {
-  #how.film-reading[data-film="idol"]:lang(zh) h1 {
-    /* Keep each nine-character line within the 780px reading column. */
-    font-size: min(3.63vw, 7.2vh, 84px);
-    white-space: nowrap;
+  #how.film-reading:lang(zh) h1 {
+    font-size: min(3.63vw, 7.2vh, 92px);
+  }
+  #how.film-reading:lang(en) h1 {
+    font-size: min(4.3vw, 7.8vh, 81px);
   }
   #how.film-reading[data-film="idol"] .scene img {
     left: 32%;

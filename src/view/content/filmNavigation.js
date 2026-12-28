@@ -8,7 +8,7 @@ const sections = {
 
 export const screens = ["showcase", "how", "read", "assets", "system", "markets"];
 
-const titles = ["memory", "cosmos", "idol"];
+const titles = ["memory", "cosmos", "idol", "wuxia"];
 
 export function filmLocation(hash, search) {
   const key = hash.replace(/^#\/?/, "").replace(/\/+$/, "");

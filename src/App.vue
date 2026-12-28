@@ -10,7 +10,6 @@ import LegalDocumentView from "./view/legal/LegalDocumentView.vue";
 import { resolveLegalRoute } from "./view/legal/legalRoute";
 import { hubHref, loginHref } from "./config/external";
 import { catalogState, marketApps, loadPublicCatalog } from "./catalog/public";
-import ThemeButton from "./view/ThemeButton.vue";
 import SiteHeader from "./view/SiteHeader.vue";
 import SiteFooter from "./view/SiteFooter.vue";
 import {
@@ -199,8 +198,13 @@ function goToSection(section, event) {
 }
 
 function selectFilm(id) {
-  // Changing the work is not a page visit. Store it in this entry so Back and shared URLs agree.
-  const href = filmHref(feature.value.section, id);
+  const href = filmHref("showcase", id);
+  // Keep the previous chapter in history, but don't create a visit for every cover.
+  if (feature.value.section !== "showcase") {
+    window.history.pushState({}, "", href);
+    handleNavigation();
+    return;
+  }
   window.history.replaceState(window.history.state, "", href);
   currentHash.value = window.location.hash;
   currentSearch.value = window.location.search;
@@ -289,14 +293,9 @@ const scrollRouteToTop = () => {
 };
 
 const handleNavigation = () => {
-  const previous = feature.value;
   currentPath.value = window.location.pathname;
   currentHash.value = window.location.hash;
   currentSearch.value = window.location.search;
-  // Changing the film inside a story should also change the cover we return to.
-  if (previous?.section === "read" && feature.value?.section === "how" && previous.film !== feature.value.film) {
-    selectFilm(previous.film);
-  }
   scrollToHash();
   scrollRouteToTop();
   if (route.value.name === "external-login") {
@@ -357,8 +356,5 @@ onUnmounted(() => {
     @select="selectFilm"
     @navigate="goToSection"
   />
-  <div v-if="!feature && route.name !== 'external-login'" class="wrap theme-slot">
-    <ThemeButton :locale="locale" />
-  </div>
   <SiteFooter v-if="feature?.section !== 'showcase'" :locale="locale" :film="feature?.film" />
 </template>

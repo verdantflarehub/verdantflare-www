@@ -54,7 +54,7 @@ test("each film has a matching cover, opening, story and world in both languages
     en = films((_, s) => s);
   assert.deepEqual(
     zh.map((f) => f.id),
-    ["memory", "cosmos", "idol"],
+    ["memory", "cosmos", "idol", "wuxia"],
   );
   for (const [i, f] of zh.entries()) {
     assert.equal(f.id, en[i].id);
@@ -81,6 +81,24 @@ test("each film has a matching cover, opening, story and world in both languages
   }
 });
 
+test("film titles preserve their two lines and omit punctuation in both languages", () => {
+  const zh = films((s) => s);
+  assert.deepEqual(
+    zh.map((f) => f.title),
+    ["记录方式在变|记录生活的心不变", "青焰星火|造梦无垠宇宙", "青焰万象|帧帧高光", "青焰江湖|一梦山河"],
+  );
+  assert.equal(zh[0].story, "晚半秒|从未褪色");
+  for (const t of [(zh) => zh, (_, en) => en]) {
+    const systems = systemCopy(t);
+    const market = marketCopy(t);
+    for (const f of films(t)) {
+      for (const title of [f.title, f.prose[0], f.story, f.world, systems[f.id].title, market[f.id][0]]) {
+        assert.match(title, /^[^|\p{P}]+\|[^|\p{P}]+$/u);
+      }
+    }
+  }
+});
+
 test("each theme has a system shot and market copy; three direct Hub destinations stay unchanged", () => {
   for (const t of [(zh) => zh, (_, en) => en]) {
     const frames = Object.fromEntries(
@@ -92,7 +110,7 @@ test("each theme has a system shot and market copy; three direct Hub destination
     );
     assert.ok(existsSync(new URL("../src/assets/films/marketArt.png", import.meta.url)));
     const systems = systemCopy(t);
-    assert.equal(new Set(Object.values(systems).map(({ lead }) => lead)).size, 3);
+    assert.equal(new Set(Object.values(systems).map(({ lead }) => lead)).size, Object.keys(frames).length);
     for (const id of Object.keys(frames)) {
       assert.ok(marketCopy(t)[id].every(Boolean));
       const { shot, title, lead } = systems[id];

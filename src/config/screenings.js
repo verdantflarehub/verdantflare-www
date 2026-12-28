@@ -16,4 +16,5 @@ export const screenings = {
   memory: screeningUrl(import.meta.env?.VITE_FILM_MEMORY),
   cosmos: screeningUrl(import.meta.env?.VITE_FILM_COSMOS),
   idol: screeningUrl(import.meta.env?.VITE_FILM_IDOL),
+  wuxia: screeningUrl(import.meta.env?.VITE_FILM_WUXIA),
 };
